@@ -1,5 +1,10 @@
 # Paper source
 
+A separate [feedback manuscript](feedback-draft/README.md), dated November 28,
+2026, covers numerical PMFs, Shakespeare and Emma, including the completed
+1,000-step stronger-word-KL result. Its LaTeX source is in `feedback-draft/`.
+The older report below is preserved separately.
+
 **Learning to Match Output Distributions with Batch-Level Rewards: Numerical
 Results, Human Preferences, and Conditional Semantic MMD**
 

@@ -1,0 +1,1138 @@
+{
+  "numeric_statistics": {
+    "normalized_wasserstein": {
+      "sft_median": 0.11224881420891114,
+      "rl_median": 0.10128999065855111,
+      "relative_median_reduction_percent": 9.762974894295173,
+      "sft_mean": 0.2024515850396885,
+      "rl_mean": 0.19879159696857202,
+      "relative_mean_reduction_percent": 1.8078337447439474,
+      "prompts_improved": 65,
+      "prompts_worsened": 35,
+      "prompts_tied": 0,
+      "paired_bootstrap_median_difference_95pct": [
+        -0.01694579648707535,
+        0.002673700421013267
+      ],
+      "paired_bootstrap_mean_difference_95pct": [
+        -0.006756251395148801,
+        -0.0006839765027563537
+      ]
+    },
+    "ks_statistic": {
+      "sft_median": 0.13919862991061402,
+      "rl_median": 0.12681120185287417,
+      "relative_median_reduction_percent": 8.899101999563063,
+      "sft_mean": 0.18716159005909133,
+      "rl_mean": 0.1818654131399155,
+      "relative_mean_reduction_percent": 2.829734945884843,
+      "prompts_improved": 59,
+      "prompts_worsened": 39,
+      "prompts_tied": 2,
+      "paired_bootstrap_median_difference_95pct": [
+        -0.02216359733301651,
+        -1.1291718176931198e-05
+      ],
+      "paired_bootstrap_mean_difference_95pct": [
+        -0.008375201507190646,
+        -0.0021715110626027855
+      ]
+    },
+    "target_histogram_kl": {
+      "sft_median": 0.1191343217219549,
+      "rl_median": 0.1056877119395544,
+      "relative_median_reduction_percent": 11.286931916885601,
+      "sft_mean": 0.22771296626599236,
+      "rl_mean": 0.2226063513426038,
+      "relative_mean_reduction_percent": 2.2425665991384625,
+      "prompts_improved": 61,
+      "prompts_worsened": 39,
+      "prompts_tied": 0,
+      "paired_bootstrap_median_difference_95pct": [
+        -0.02197261395148908,
+        0.0007395016217211364
+      ],
+      "paired_bootstrap_mean_difference_95pct": [
+        -0.008400899744127928,
+        -0.0018036547157872112
+      ]
+    }
+  },
+  "numeric_summaries": {
+    "sft": {
+      "all": {
+        "prompts": 100,
+        "requested": 100000,
+        "numeric_valid_rate": 0.98677,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.11224881420891114,
+        "median_ks_statistic": 0.13919862991061402
+      },
+      "family:normal": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.9968333333333333,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.05590170235965035,
+        "median_ks_statistic": 0.0762513393104314
+      },
+      "category:unseen_parameters": {
+        "prompts": 34,
+        "requested": 34000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.08262777777777777,
+        "median_ks_statistic": 0.1113958883082668
+      },
+      "family:weibull": {
+        "prompts": 17,
+        "requested": 17000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.11586509445502143,
+        "median_ks_statistic": 0.13872279748766614
+      },
+      "category:unseen_family": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.141,
+        "median_ks_statistic": 0.16960633390420737
+      },
+      "category:paraphrase": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 0.9599090909090909,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.1726181321705912,
+        "median_ks_statistic": 0.15986539567306995
+      },
+      "family:uniform": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.9946666666666667,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.061017356086077834,
+        "median_ks_statistic": 0.10948015282492748
+      },
+      "family:poisson": {
+        "prompts": 16,
+        "requested": 16000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.18079166666666666,
+        "median_ks_statistic": 0.22815168382941964
+      },
+      "family:exponential": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.95825,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.18826011039584872,
+        "median_ks_statistic": 0.1315895295866423
+      },
+      "family:beta": {
+        "prompts": 11,
+        "requested": 11000,
+        "numeric_valid_rate": 0.9975454545454545,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.1103581433634755,
+        "median_ks_statistic": 0.11115255245226197
+      },
+      "family:gamma": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.9839,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.15711404554708788,
+        "median_ks_statistic": 0.21703519421311507
+      },
+      "family:binomial": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.9468,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.17829720720544515,
+        "median_ks_statistic": 0.27239670915274905
+      }
+    },
+    "rl": {
+      "all": {
+        "prompts": 100,
+        "requested": 100000,
+        "numeric_valid_rate": 0.98591,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.10128999065855111,
+        "median_ks_statistic": 0.12681120185287417
+      },
+      "family:normal": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.99675,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.054689170172369114,
+        "median_ks_statistic": 0.06808674511781493
+      },
+      "category:unseen_parameters": {
+        "prompts": 34,
+        "requested": 34000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.07260898775343314,
+        "median_ks_statistic": 0.10788991915212011
+      },
+      "family:weibull": {
+        "prompts": 17,
+        "requested": 17000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.1127951852204106,
+        "median_ks_statistic": 0.14752230408793995
+      },
+      "category:unseen_family": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.14200000000000002,
+        "median_ks_statistic": 0.17583652842468306
+      },
+      "category:paraphrase": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 0.9573030303030303,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.17006297689470304,
+        "median_ks_statistic": 0.16900962934495378
+      },
+      "family:uniform": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.9943333333333333,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.05330197084447711,
+        "median_ks_statistic": 0.09287994341362121
+      },
+      "family:poisson": {
+        "prompts": 16,
+        "requested": 16000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.17854166666666665,
+        "median_ks_statistic": 0.21899126046830583
+      },
+      "family:exponential": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.9571666666666667,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.18966051210832685,
+        "median_ks_statistic": 0.13744538073663723
+      },
+      "family:beta": {
+        "prompts": 11,
+        "requested": 11000,
+        "numeric_valid_rate": 0.9974545454545455,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.10045061881805793,
+        "median_ks_statistic": 0.10795492138641571
+      },
+      "family:gamma": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.984,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.13609616969687366,
+        "median_ks_statistic": 0.20117475136315924
+      },
+      "family:binomial": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.94,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.16934242687637965,
+        "median_ks_statistic": 0.26737160331095927
+      }
+    }
+  },
+  "numeric_base_report": {
+    "model": "Qwen/Qwen2.5-3B",
+    "training_objective": "sampled-target SFT",
+    "training_examples": 64000,
+    "training_updates": 2000,
+    "test_prompts": 100,
+    "generations_per_prompt_per_model": 1000,
+    "base": {
+      "all": {
+        "prompts": 100,
+        "requested": 100000,
+        "numeric_valid_rate": 0.06838,
+        "prompts_without_valid_samples": 4,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 1.685829605872759,
+        "median_ks_statistic": 0.5428190226477054,
+        "support_violation_rate_among_valid": 0.1987423223164668,
+        "truncated_rate": 0.88625
+      },
+      "family:normal": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.10708333333333334,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.20981753815331922,
+        "median_ks_statistic": 0.26125647763599397
+      },
+      "category:unseen_parameters": {
+        "prompts": 34,
+        "requested": 34000,
+        "numeric_valid_rate": 0.12285294117647058,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 23.13809423712776,
+        "median_ks_statistic": 0.5706268424586144
+      },
+      "family:weibull": {
+        "prompts": 17,
+        "requested": 17000,
+        "numeric_valid_rate": 0.07576470588235294,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 1.2500294789106372,
+        "median_ks_statistic": 0.3337770533352581
+      },
+      "category:unseen_family": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 0.07681818181818181,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 1.0621889038461538,
+        "median_ks_statistic": 0.4015573536083644
+      },
+      "category:paraphrase": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 0.0038181818181818182,
+        "prompts_without_valid_samples": 4,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.8063006143374096,
+        "median_ks_statistic": 0.666666662999995
+      },
+      "family:uniform": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.05775,
+        "prompts_without_valid_samples": 1,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.7303469102037469,
+        "median_ks_statistic": 0.3783783783783784
+      },
+      "family:poisson": {
+        "prompts": 16,
+        "requested": 16000,
+        "numeric_valid_rate": 0.0779375,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.9827157535516244,
+        "median_ks_statistic": 0.5142073492338213
+      },
+      "family:exponential": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.02825,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 6.793896097218115,
+        "median_ks_statistic": 0.8097575819619067
+      },
+      "family:beta": {
+        "prompts": 11,
+        "requested": 11000,
+        "numeric_valid_rate": 0.09018181818181818,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 1116.9608926229862,
+        "median_ks_statistic": 0.651168455085658
+      },
+      "family:gamma": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.0454,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 2.0761796765982803,
+        "median_ks_statistic": 0.6402056927099835
+      },
+      "family:binomial": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.054,
+        "prompts_without_valid_samples": 3,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 69.96325297808862,
+        "median_ks_statistic": 0.7228636799341923
+      }
+    },
+    "sft": {
+      "all": {
+        "prompts": 100,
+        "requested": 100000,
+        "numeric_valid_rate": 0.98677,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.11224881420891114,
+        "median_ks_statistic": 0.13919862991061402,
+        "support_violation_rate_among_valid": 0.013478318149112762,
+        "truncated_rate": 0.00648
+      },
+      "family:normal": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.9968333333333333,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.05590170235965035,
+        "median_ks_statistic": 0.0762513393104314
+      },
+      "category:unseen_parameters": {
+        "prompts": 34,
+        "requested": 34000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.08262777777777777,
+        "median_ks_statistic": 0.1113958883082668
+      },
+      "family:weibull": {
+        "prompts": 17,
+        "requested": 17000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.11586509445502143,
+        "median_ks_statistic": 0.13872279748766614
+      },
+      "category:unseen_family": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.141,
+        "median_ks_statistic": 0.16960633390420737
+      },
+      "category:paraphrase": {
+        "prompts": 33,
+        "requested": 33000,
+        "numeric_valid_rate": 0.9599090909090909,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.1726181321705912,
+        "median_ks_statistic": 0.15986539567306995
+      },
+      "family:uniform": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.9946666666666667,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.061017356086077834,
+        "median_ks_statistic": 0.10948015282492748
+      },
+      "family:poisson": {
+        "prompts": 16,
+        "requested": 16000,
+        "numeric_valid_rate": 1.0,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.18079166666666666,
+        "median_ks_statistic": 0.22815168382941964
+      },
+      "family:exponential": {
+        "prompts": 12,
+        "requested": 12000,
+        "numeric_valid_rate": 0.95825,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.18826011039584872,
+        "median_ks_statistic": 0.1315895295866423
+      },
+      "family:beta": {
+        "prompts": 11,
+        "requested": 11000,
+        "numeric_valid_rate": 0.9975454545454545,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.1103581433634755,
+        "median_ks_statistic": 0.11115255245226197
+      },
+      "family:gamma": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.9839,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.15711404554708788,
+        "median_ks_statistic": 0.21703519421311507
+      },
+      "family:binomial": {
+        "prompts": 10,
+        "requested": 10000,
+        "numeric_valid_rate": 0.9468,
+        "prompts_without_valid_samples": 0,
+        "prompts_with_metric_overflow": 0,
+        "median_normalized_wasserstein": 0.17829720720544515,
+        "median_ks_statistic": 0.27239670915274905
+      }
+    },
+    "scipy_reference": {
+      "repeats_per_case": 20,
+      "seed": 7391,
+      "sample_sizes": "Matched to each SFT case's valid response count",
+      "median_ks": 0.02472043555128714,
+      "median_normalized_wasserstein": 0.011347915436193725
+    }
+  },
+  "scipy_reference": {
+    "repeats_per_case": 20,
+    "seed": 7391,
+    "sample_sizes": "Matched to each SFT case's valid response count",
+    "median_ks": 0.02472043555128714,
+    "median_normalized_wasserstein": 0.011347915436193725
+  },
+  "shakespeare_quality_ci": [
+    0.04173380102341374,
+    0.08357494499844806
+  ],
+  "emma": {
+    "E1": {
+      "arm": "quality-unigram",
+      "policy_update": "reinforce",
+      "quality_baseline": "prompt-loo",
+      "optimizer_steps": 500,
+      "optimizer_passes_per_rollout": 1,
+      "grpo_is_custom_coupled_surrogate": false,
+      "distribution_weight": 0.1,
+      "distribution_objective": "word-kl",
+      "baseline": {
+        "quality_reward_mean": 0.7826051075632373,
+        "normalized_quality_before_penalty": 0.7826051075632373,
+        "truncation_penalty_mean": 0.0,
+        "raw_preference_reward_mean": 4.13042043025295,
+        "distribution_kl": 0.5112199262058019,
+        "bucketed_unigram_kl": 0.5112199262058019,
+        "other_word_rate": 0.2521421227007883,
+        "reference_other_mass": 0.10465718497271025,
+        "histogram_observations": 17506,
+        "unobserved_reference_mass": 0.03870363730528664,
+        "missing_word_kl_contribution": 0.31954491192117546,
+        "distribution_js": 0.066425623861454,
+        "common_words_other_js": 0.06476206722398364,
+        "common_word_categories": 1000,
+        "common_word_reference_mass": 0.8900641408708817,
+        "full_vocabulary_distribution_kl": 1.1770439842753642,
+        "full_vocabulary_unigram_kl": 1.1770439842753642,
+        "full_vocabulary_unknown_unigram_rate": 0.14669256254998286,
+        "full_vocabulary_histogram_observations": 17506,
+        "full_vocabulary_unobserved_reference_mass": 0.10840205569499223,
+        "full_vocabulary_missing_word_kl_contribution": 0.9207224749808771,
+        "full_vocabulary_distribution_js": 0.1389480103597704,
+        "full_vocabulary_common_words_other_js": 0.06509276784871547,
+        "full_vocabulary_common_word_categories": 1000,
+        "full_vocabulary_common_word_reference_mass": 0.8900641408708817,
+        "passages": 64,
+        "terminated_rate": 1,
+        "mean_word_count": 273.53125,
+        "corpus_12word_overlap": 0.09481718362767612,
+        "training_judge_coherence": 4.375410079956055,
+        "training_judge_readability": 3.9862281270325184,
+        "training_judge_prompt_fulfillment": 4.029623083770275
+      },
+      "final": {
+        "quality_reward_mean": 0.8806151210640868,
+        "normalized_quality_before_penalty": 0.8806151210640868,
+        "truncation_penalty_mean": 0.0,
+        "raw_preference_reward_mean": 4.522460484256347,
+        "distribution_kl": 0.5027828157346053,
+        "bucketed_unigram_kl": 0.5027828157346053,
+        "other_word_rate": 0.2619941437044823,
+        "reference_other_mass": 0.10465718497271025,
+        "histogram_observations": 26638,
+        "unobserved_reference_mass": 0.03266802119437472,
+        "missing_word_kl_contribution": 0.283882903621845,
+        "distribution_js": 0.0694265774128377,
+        "common_words_other_js": 0.0675071584052227,
+        "common_word_categories": 1000,
+        "common_word_reference_mass": 0.8900641408708817,
+        "full_vocabulary_distribution_kl": 1.133891452871096,
+        "full_vocabulary_unigram_kl": 1.133891452871096,
+        "full_vocabulary_unknown_unigram_rate": 0.15624296118327202,
+        "full_vocabulary_histogram_observations": 26638,
+        "full_vocabulary_unobserved_reference_mass": 0.09455798573762,
+        "full_vocabulary_missing_word_kl_contribution": 0.8407603808267263,
+        "full_vocabulary_distribution_js": 0.14018311824064053,
+        "full_vocabulary_common_words_other_js": 0.06775865143540374,
+        "full_vocabulary_common_word_categories": 1000,
+        "full_vocabulary_common_word_reference_mass": 0.8900641408708817,
+        "passages": 64,
+        "terminated_rate": 1,
+        "mean_word_count": 416.21875,
+        "corpus_12word_overlap": 0.004270159690597175,
+        "training_judge_coherence": 4.802782882004976,
+        "training_judge_readability": 4.2862298265099525,
+        "training_judge_prompt_fulfillment": 4.478368744254112
+      },
+      "training_updates": 500,
+      "training_passages": 8000,
+      "resumed_from_step": 0,
+      "training_updates_this_run": 500,
+      "training_passages_this_run": 8000,
+      "stop_reason": "step_limit",
+      "elapsed_seconds": 8182.204594803974,
+      "human_validated": false,
+      "quality_source": "frozen-fiction-rubric",
+      "reward_model_config": {},
+      "reward_trained_on_human_preferences": false,
+      "limitations": [
+        "One training seed; generated outputs lack human evaluation.",
+        "Quality evaluation uses the training judge; not independent or human ground truth.",
+        "Finite-batch KL is biased and sample-count dependent."
+      ]
+    },
+    "E2": {
+      "arm": "quality-unigram",
+      "policy_update": "reinforce",
+      "quality_baseline": "prompt-loo",
+      "optimizer_steps": 500,
+      "optimizer_passes_per_rollout": 1,
+      "grpo_is_custom_coupled_surrogate": false,
+      "distribution_weight": 0.1,
+      "distribution_objective": "word-kl",
+      "baseline": {
+        "quality_reward_mean": 0.7173551075632373,
+        "normalized_quality_before_penalty": 0.7826051075632373,
+        "truncation_penalty_mean": 0.0,
+        "raw_preference_reward_mean": 4.13042043025295,
+        "distribution_kl": 0.5112199262058019,
+        "bucketed_unigram_kl": 0.5112199262058019,
+        "other_word_rate": 0.2521421227007883,
+        "reference_other_mass": 0.10465718497271025,
+        "histogram_observations": 17506,
+        "unobserved_reference_mass": 0.03870363730528664,
+        "missing_word_kl_contribution": 0.31954491192117546,
+        "distribution_js": 0.066425623861454,
+        "common_words_other_js": 0.06476206722398364,
+        "common_word_categories": 1000,
+        "common_word_reference_mass": 0.8900641408708817,
+        "full_vocabulary_distribution_kl": 1.1770439842753642,
+        "full_vocabulary_unigram_kl": 1.1770439842753642,
+        "full_vocabulary_unknown_unigram_rate": 0.14669256254998286,
+        "full_vocabulary_histogram_observations": 17506,
+        "full_vocabulary_unobserved_reference_mass": 0.10840205569499223,
+        "full_vocabulary_missing_word_kl_contribution": 0.9207224749808771,
+        "full_vocabulary_distribution_js": 0.1389480103597704,
+        "full_vocabulary_common_words_other_js": 0.06509276784871547,
+        "full_vocabulary_common_word_categories": 1000,
+        "full_vocabulary_common_word_reference_mass": 0.8900641408708817,
+        "passages": 64,
+        "terminated_rate": 1,
+        "mean_word_count": 273.53125,
+        "corpus_12word_overlap": 0.09481718362767612,
+        "judge_quality_mean": 0.7826051075632373,
+        "quality_before_length_penalty_mean": 0.7826051075632373,
+        "length_penalty_mean": 0.06525,
+        "length_in_range_rate": 0.390625,
+        "length_underflow_rate": 0.453125,
+        "length_overflow_rate": 0.15625,
+        "training_judge_coherence": 4.375410079956055,
+        "training_judge_readability": 3.9862281270325184,
+        "training_judge_prompt_fulfillment": 4.029623083770275
+      },
+      "final": {
+        "quality_reward_mean": 0.799350345171988,
+        "normalized_quality_before_penalty": 0.833881595171988,
+        "truncation_penalty_mean": 0.0,
+        "raw_preference_reward_mean": 4.335526380687952,
+        "distribution_kl": 0.5282838968543656,
+        "bucketed_unigram_kl": 0.5282838968543656,
+        "other_word_rate": 0.2682641159533454,
+        "reference_other_mass": 0.10465718497271025,
+        "histogram_observations": 20491,
+        "unobserved_reference_mass": 0.03597466236404924,
+        "missing_word_kl_contribution": 0.3020994868230148,
+        "distribution_js": 0.07253158795607934,
+        "common_words_other_js": 0.07032576829018476,
+        "common_word_categories": 1000,
+        "common_word_reference_mass": 0.8900641408708817,
+        "full_vocabulary_distribution_kl": 1.174327932591786,
+        "full_vocabulary_unigram_kl": 1.174327932591786,
+        "full_vocabulary_unknown_unigram_rate": 0.156702942755356,
+        "full_vocabulary_histogram_observations": 20491,
+        "full_vocabulary_unobserved_reference_mass": 0.10158957810445798,
+        "full_vocabulary_missing_word_kl_contribution": 0.8768808707717349,
+        "full_vocabulary_distribution_js": 0.1449515267452578,
+        "full_vocabulary_common_words_other_js": 0.07059571241980714,
+        "full_vocabulary_common_word_categories": 1000,
+        "full_vocabulary_common_word_reference_mass": 0.8900641408708817,
+        "passages": 64,
+        "terminated_rate": 1,
+        "mean_word_count": 320.171875,
+        "corpus_12word_overlap": 0.01993591944035303,
+        "judge_quality_mean": 0.833881595171988,
+        "quality_before_length_penalty_mean": 0.833881595171988,
+        "length_penalty_mean": 0.03453125,
+        "length_in_range_rate": 0.609375,
+        "length_underflow_rate": 0.109375,
+        "length_overflow_rate": 0.28125,
+        "training_judge_coherence": 4.658506520092487,
+        "training_judge_readability": 4.10336147621274,
+        "training_judge_prompt_fulfillment": 4.244711145758629
+      },
+      "training_updates": 500,
+      "schedule_steps": 500,
+      "allocation_step_limit": 500,
+      "final_evaluation_split": "test",
+      "training_passages": 8000,
+      "resumed_from_step": 0,
+      "training_updates_this_run": 500,
+      "training_passages_this_run": 8000,
+      "stop_reason": "step_limit",
+      "elapsed_seconds": 7093.876457878854,
+      "human_validated": false,
+      "quality_source": "frozen-fiction-rubric",
+      "reward_model_config": {},
+      "reward_trained_on_human_preferences": false,
+      "limitations": [
+        "One training seed; generated outputs lack human evaluation.",
+        "Quality evaluation uses the training judge; not independent or human ground truth.",
+        "Finite-batch KL is biased and sample-count dependent."
+      ]
+    },
+    "E3": {
+      "arm": "quality-unigram",
+      "policy_update": "reinforce",
+      "quality_baseline": "prompt-loo",
+      "optimizer_steps": 1000,
+      "optimizer_passes_per_rollout": 1,
+      "grpo_is_custom_coupled_surrogate": false,
+      "distribution_weight": 0.5,
+      "distribution_objective": "word-kl",
+      "baseline": {
+        "quality_reward_mean": 0.7173551075632373,
+        "normalized_quality_before_penalty": 0.7826051075632373,
+        "truncation_penalty_mean": 0.0,
+        "raw_preference_reward_mean": 4.13042043025295,
+        "distribution_kl": 0.5112199262058019,
+        "bucketed_unigram_kl": 0.5112199262058019,
+        "other_word_rate": 0.2521421227007883,
+        "reference_other_mass": 0.10465718497271025,
+        "histogram_observations": 17506,
+        "unobserved_reference_mass": 0.03870363730528664,
+        "missing_word_kl_contribution": 0.31954491192117546,
+        "distribution_js": 0.066425623861454,
+        "common_words_other_js": 0.06476206722398364,
+        "common_word_categories": 1000,
+        "common_word_reference_mass": 0.8900641408708817,
+        "full_vocabulary_distribution_kl": 1.1770439842753642,
+        "full_vocabulary_unigram_kl": 1.1770439842753642,
+        "full_vocabulary_unknown_unigram_rate": 0.14669256254998286,
+        "full_vocabulary_histogram_observations": 17506,
+        "full_vocabulary_unobserved_reference_mass": 0.10840205569499223,
+        "full_vocabulary_missing_word_kl_contribution": 0.9207224749808771,
+        "full_vocabulary_distribution_js": 0.1389480103597704,
+        "full_vocabulary_common_words_other_js": 0.06509276784871547,
+        "full_vocabulary_common_word_categories": 1000,
+        "full_vocabulary_common_word_reference_mass": 0.8900641408708817,
+        "passages": 64,
+        "terminated_rate": 1,
+        "mean_word_count": 273.53125,
+        "corpus_12word_overlap": 0.09481718362767612,
+        "judge_quality_mean": 0.7826051075632373,
+        "quality_before_length_penalty_mean": 0.7826051075632373,
+        "length_penalty_mean": 0.06525,
+        "length_in_range_rate": 0.390625,
+        "length_underflow_rate": 0.453125,
+        "length_overflow_rate": 0.15625,
+        "training_judge_coherence": 4.375410079956055,
+        "training_judge_readability": 3.9862281270325184,
+        "training_judge_prompt_fulfillment": 4.029623083770275
+      },
+      "final": {
+        "quality_reward_mean": 0.7953191201761365,
+        "normalized_quality_before_penalty": 0.8443816201761365,
+        "truncation_penalty_mean": 0.0,
+        "raw_preference_reward_mean": 4.377526480704546,
+        "distribution_kl": 0.4567781872153518,
+        "bucketed_unigram_kl": 0.4567781872153518,
+        "other_word_rate": 0.23748658860848065,
+        "reference_other_mass": 0.10465718497271025,
+        "histogram_observations": 21437,
+        "unobserved_reference_mass": 0.03226963069200431,
+        "missing_word_kl_contribution": 0.27088958904213656,
+        "distribution_js": 0.06159199724642315,
+        "common_words_other_js": 0.05986844164289503,
+        "common_word_categories": 1000,
+        "common_word_reference_mass": 0.8900641408708817,
+        "full_vocabulary_distribution_kl": 1.093795450149097,
+        "full_vocabulary_unigram_kl": 1.093795450149097,
+        "full_vocabulary_unknown_unigram_rate": 0.13770583570462286,
+        "full_vocabulary_histogram_observations": 21437,
+        "full_vocabulary_unobserved_reference_mass": 0.09814350025895383,
+        "full_vocabulary_missing_word_kl_contribution": 0.8459524472908277,
+        "full_vocabulary_distribution_js": 0.13025968033353175,
+        "full_vocabulary_common_words_other_js": 0.05983887770182642,
+        "full_vocabulary_common_word_categories": 1000,
+        "full_vocabulary_common_word_reference_mass": 0.8900641408708817,
+        "passages": 64,
+        "terminated_rate": 1,
+        "mean_word_count": 334.953125,
+        "corpus_12word_overlap": 0.015568560591822126,
+        "judge_quality_mean": 0.8443816201761365,
+        "quality_before_length_penalty_mean": 0.8443816201761365,
+        "length_penalty_mean": 0.0490625,
+        "length_in_range_rate": 0.515625,
+        "length_underflow_rate": 0.109375,
+        "length_overflow_rate": 0.375,
+        "training_judge_coherence": 4.681143209338188,
+        "training_judge_readability": 4.1944912895560265,
+        "training_judge_prompt_fulfillment": 4.256944943219423
+      },
+      "training_updates": 1000,
+      "schedule_steps": 1000,
+      "allocation_step_limit": 1000,
+      "final_evaluation_split": "test",
+      "training_passages": 16000,
+      "resumed_from_step": 0,
+      "training_updates_this_run": 1000,
+      "training_passages_this_run": 16000,
+      "stop_reason": "step_limit",
+      "elapsed_seconds": 14985.67149340408,
+      "human_validated": false,
+      "quality_source": "frozen-fiction-rubric",
+      "reward_model_config": {},
+      "reward_trained_on_human_preferences": false,
+      "limitations": [
+        "One training seed; generated outputs lack human evaluation.",
+        "Quality evaluation uses the training judge; not independent or human ground truth.",
+        "Finite-batch KL is biased and sample-count dependent."
+      ]
+    }
+  },
+  "emma_analyses": {
+    "E1": {
+      "source_job_id": "524624",
+      "source_sha256": {
+        "comparison.json": "5c549c355cbf9ab1242919079ee72dbe567246e473433cba4d6390b7b119b78e",
+        "baseline-samples.jsonl": "3ddb5fcf05eb7bca1942b7c3ce07e848cdc701fe9b040d4be55c52cb20d1572b",
+        "final-samples.jsonl": "7b1c405bb21e5239e56d30e3c87f1c625b1c5e67246f2fe96fac9c3567aca929"
+      },
+      "heldout_prompts": 16,
+      "heldout_chapters": 7,
+      "answers_per_prompt": 4,
+      "seed": 20261126,
+      "count_matching_resamples": 2000,
+      "matched_word_count": 17506,
+      "count_matching": {
+        "baseline": {
+          "observed_words": 17506,
+          "matched_mean_kl": 0.5112199262058021
+        },
+        "final": {
+          "observed_words": 26638,
+          "matched_mean_kl": 0.566113273935508
+        }
+      },
+      "quality_mean_delta": 0.09801001350084944,
+      "quality_prompt_bootstrap_ci95": [
+        0.06419095616632457,
+        0.13067291028176747
+      ],
+      "quality_chapter_cluster_bootstrap_ci95": [
+        0.07702691203508628,
+        0.10936722336780459
+      ],
+      "quality_prompts_improved": 14,
+      "bootstrap_resamples": 10000,
+      "pooled_target_kl_delta_ci95": [
+        -0.14323192230195275,
+        -0.0043097999426253515
+      ],
+      "limitations": [
+        "One training seed; frozen training judge also evaluates generated answers.",
+        "Intervals condition on saved generations; no independent human evaluation.",
+        "Word-count matching is a sensitivity diagnostic, not a histogram-KL bias correction.",
+        "Different training budgets and rank-dependent sampling prevent a controlled optimizer comparison to the 80-batch GRPO run.",
+        "Percentile bootstrap for nonlinear pooled empirical KL can be biased; interpret alongside the separate count-matching diagnostic."
+      ]
+    },
+    "E2": {
+      "source_job_id": "530088",
+      "control_job_id": "524624",
+      "evaluation_split": "test",
+      "training_steps": 500,
+      "training_answers": 8000,
+      "prompts": 16,
+      "answers_per_prompt": 4,
+      "matched_word_count": 17506,
+      "count_matching_resamples": 2000,
+      "bootstrap_resamples": 10000,
+      "seed": 20261126,
+      "identical_base_generations_verified": true,
+      "results": {
+        "baseline": {
+          "raw_quality": 0.7826051075632373,
+          "mean_words": 273.53125,
+          "in_range": 25,
+          "under_250": 29,
+          "over_350": 10,
+          "same_length_penalty_mean": 0.06525,
+          "raw_word_kl": 0.5112199262058019,
+          "observed_words": 17506,
+          "count_matched_kl": 0.5112199262058021
+        },
+        "with_length": {
+          "raw_quality": 0.833881595171988,
+          "mean_words": 320.171875,
+          "in_range": 39,
+          "under_250": 7,
+          "over_350": 18,
+          "same_length_penalty_mean": 0.03453125,
+          "raw_word_kl": 0.5282838968543656,
+          "observed_words": 20491,
+          "count_matched_kl": 0.5588592044020345
+        },
+        "without_length": {
+          "raw_quality": 0.8806151210640868,
+          "mean_words": 416.21875,
+          "in_range": 15,
+          "under_250": 0,
+          "over_350": 49,
+          "same_length_penalty_mean": 0.15175,
+          "raw_word_kl": 0.5027828157346053,
+          "observed_words": 26638,
+          "count_matched_kl": 0.566113273935508
+        }
+      },
+      "comparisons": {
+        "with_length_minus_baseline": {
+          "raw_quality_delta": 0.051276487608750664,
+          "raw_quality_prompt_bootstrap_ci95": [
+            0.007210448671442772,
+            0.09419810199954856
+          ],
+          "prompts_improved": 10
+        },
+        "with_length_minus_without_length": {
+          "raw_quality_delta": -0.046733525892098754,
+          "raw_quality_prompt_bootstrap_ci95": [
+            -0.0711079820369681,
+            -0.02203493451233954
+          ],
+          "prompts_improved": 4
+        }
+      },
+      "source_sha256": {
+        "baseline": "149671d1920d47afdc816863a8422d4f6cbd49ab6e398295a0a6ef8bba209fd2",
+        "with_length": "d53dbd569f0d32aeb29c5cbea7decac394eea1e46a0e12eaddcf78f53aa3bf87",
+        "without_length": "7b1c405bb21e5239e56d30e3c87f1c625b1c5e67246f2fe96fac9c3567aca929"
+      },
+      "limitations": [
+        "One training seed; quality is assessed by the training judge, not independent humans.",
+        "Bootstrap intervals condition on saved outputs and prompts, not training-run variation.",
+        "Count matching is a sensitivity diagnostic, not a KL bias correction.",
+        "Test prompts have been inspected in earlier experiments; this is an exploratory comparison."
+      ]
+    },
+    "E3": {
+      "source_job_id": "535088",
+      "comparison_job_id": "530088",
+      "evaluation_split": "test",
+      "training_steps": 1000,
+      "training_answers": 16000,
+      "word_kl_weight": 0.5,
+      "prompts": 16,
+      "answers_per_prompt": 4,
+      "matched_word_count": 17506,
+      "count_matching_resamples": 2000,
+      "bootstrap_resamples": 10000,
+      "seed": 20261128,
+      "identical_base_generations_verified": true,
+      "results": {
+        "baseline": {
+          "raw_quality": 0.7826051075632373,
+          "mean_words": 273.53125,
+          "in_range": 25,
+          "under_250": 29,
+          "over_350": 10,
+          "length_penalty_mean": 0.06525,
+          "raw_word_kl": 0.5112199262058019,
+          "observed_words": 17506,
+          "count_matched_kl": 0.5112199262058021
+        },
+        "kl05_1000": {
+          "raw_quality": 0.8443816201761365,
+          "mean_words": 334.953125,
+          "in_range": 33,
+          "under_250": 7,
+          "over_350": 24,
+          "length_penalty_mean": 0.0490625,
+          "raw_word_kl": 0.4567781872153518,
+          "observed_words": 21437,
+          "count_matched_kl": 0.48975161367167924
+        },
+        "kl01_500": {
+          "raw_quality": 0.833881595171988,
+          "mean_words": 320.171875,
+          "in_range": 39,
+          "under_250": 7,
+          "over_350": 18,
+          "length_penalty_mean": 0.03453125,
+          "raw_word_kl": 0.5282838968543656,
+          "observed_words": 20491,
+          "count_matched_kl": 0.5585580017795971
+        }
+      },
+      "comparisons": {
+        "kl05_1000_minus_baseline": {
+          "raw_quality_delta": 0.06177651261289915,
+          "raw_quality_prompt_bootstrap_ci95": [
+            0.022965515909406063,
+            0.10014212267318119
+          ],
+          "prompts_improved": 12
+        },
+        "kl05_1000_minus_kl01_500": {
+          "raw_quality_delta": 0.010500025004148488,
+          "raw_quality_prompt_bootstrap_ci95": [
+            -0.02025718334286163,
+            0.041736105325010917
+          ],
+          "prompts_improved": 8
+        }
+      },
+      "source_sha256": {
+        "baseline": "149671d1920d47afdc816863a8422d4f6cbd49ab6e398295a0a6ef8bba209fd2",
+        "kl05_1000": "3b75e780404fb12f0847c3ebbc94bfb30c5bc4cb1cdf7ad62214a86d3b546813",
+        "kl01_500": "d53dbd569f0d32aeb29c5cbea7decac394eea1e46a0e12eaddcf78f53aa3bf87"
+      },
+      "limitations": [
+        "One training seed; quality is assessed by the training judge, not independent humans.",
+        "Bootstrap intervals condition on saved outputs and prompts, not training-run variation.",
+        "Word-KL weight, training horizon and LR schedule differ from the 500-step comparison; effects cannot be isolated.",
+        "Count matching is a sensitivity diagnostic, not a KL bias correction.",
+        "Test prompts have been inspected in earlier experiments; this is an exploratory comparison."
+      ]
+    }
+  },
+  "sources_sha256": {
+    "results/rl-v1/analysis/comparison-statistics.json": "6d003f9f55dbd62cbd5aed3e54896bbde7865269551b634d00bd3f8d67e92f40",
+    "results/rl-v1/analysis/per-prompt-results.json": "c8d6e4e76b88325b2e5b487d5cb09e3a40d75c324b0bf378b8120da051e05815",
+    "results/rl-v1/analysis/evaluation-summaries.json": "fcb407ffffb6a0ebf7ac4b8935f8e093141e59aa4754aa76b978268a982f165c",
+    "results/sft-v1/report.json": "f7e5ae6181c994ec3d3c41e876d630fa75572b95712400dd6428e79efbf68d4d",
+    "paper/numerical-summary.json": "682f73ee39097fd44537b54dceb286c7a05be2e21d9716a27849920813ca2c6f",
+    "results/sft-v1/test-cases.jsonl": "adf278bf4dad1a470740a37d51304baede17b556f0932baf4fd77640f70bc47f",
+    "results/rl-v1/sft-evaluation/samples/test-00000.jsonl": "cc4b4e73bcc4eef3fb14fb63e3ac056ed45389841baa2421ba7daeaf0f21e838",
+    "results/rl-v1/evaluation/samples/test-00000.jsonl": "108ad7fea5fecd5dc1804444c70fb4ef371b2a9ca21f7b749b9d778e61834b46",
+    "results/passage-rl-v1/ddp/comparison.json": "ed61d97803a5b417fa79cc559b17f76aedf2f0b6c18ba080913b17511e001391",
+    "results/passage-unigram-v1/comparison.json": "ff3fcefed66b71cef087c17383db7a20186659d675c45e8b6dd1910f89bd4ec9",
+    "results/passage-unigram-v1/final-diagnostics.json": "083eac28f2e17d9d6dcd86b2f9f43c3ff58ea075f7b64f3230c2e97a3e8fa174",
+    "results/passage-rl-v1/ddp/posthoc-diagnostics.json": "5cbacfb38ec72db30b2e57a8366344760ab3c74f9e0ff1a9d45c138c511d1460",
+    "results/emma-v1/reinforce-long-4gpu-v1/comparison.json": "5c549c355cbf9ab1242919079ee72dbe567246e473433cba4d6390b7b119b78e",
+    "results/emma-v1/length-penalty-long-4gpu-v1/comparison.json": "7e82451c0bdc1b465ea108a43183a9bcfb8a1232de7a1c97101af1325b191963",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/comparison.json": "255a557f7299fe915e6f89274cf55e491c7aa7aaef0bf0ead9271dfc1e5b914d",
+    "results/emma-v1/reinforce-long-4gpu-v1/final-analysis.json": "0fb3e5acb59fa3ed1687743e1796d6fb707e67523e03192e4e810302c8e0ddfc",
+    "results/emma-v1/length-penalty-long-4gpu-v1/final-analysis.json": "e05e81b5ba5060a8cfded0191695b95437c5c7c3ff94b6b9743ecdbae09e7cb2",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/final-analysis.json": "8a936e5397c1e9b3b31184f1bddeb2287c5f13ddde5fb664ed5b9fc45e00ba13",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-0-metrics.json": "5387ce7c6f180cc5b4d23f67c559263194fbd7df5a15792f7637843f11984fef",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-50-metrics.json": "63c6cc8183f3d88a49653d4282c6bdda0e30cde76df674b0b896d96959a122fe",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-100-metrics.json": "c0e723f090350b75f970992830a1a7c115a6bce10650080b5c92a029effa34a5",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-150-metrics.json": "1a771491af3b3b86be843461071cd0b728a721bd935874aecaacaa65f87d53b0",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-200-metrics.json": "cdc9b3de077368be99f6c680ea42612aa6ae37a3ab56348c5b500bf75ea2a2bd",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-250-metrics.json": "adafb5a37c29ee570f5053bb26af02bfe6cbef8a4506094d1045704e7f6ea980",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-300-metrics.json": "a4dfbe8b389851f910d634865b5d55b14ae2d4b3a3e28cac630ffbd28d0f556a",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-350-metrics.json": "618312e2e3058a4010bf6946267aa6afef0b626dbda5cf77c16b803db4e9409b",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-400-metrics.json": "f5a3e3ba3de99b520cc423a150682487cad5c6b2daaef5d98521a746d6c6b5c1",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-450-metrics.json": "0bf8098f15d8e65d1c196408bb6638057fc9b98d16e31a3782f65bbc93ba4a36",
+    "results/emma-v1/reinforce-long-4gpu-v1/validation-500-metrics.json": "15ed99378bf7d425bccfa4782128ca7ea6b6ac6a9e1aea3b7739f61fde81554b",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-0-metrics.json": "7f5070d962024735e8871d69ce03f4cc984ac1a9325d4a93295ffe53169b6209",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-50-metrics.json": "2414d303a50eb2b026c6528676c339828f14e8db032b945ce16f7887d5c22366",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-100-metrics.json": "02ca43561d61d12fe0668279b01f239e756d1165a38b6834f079ab2ddc537691",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-150-metrics.json": "fd6b3d65b5898549596d74042718520f580a5b1d4749b1e7d87935fdd1461463",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-200-metrics.json": "e14f47a35bf0c52068b5ca62966e073d8ce63cf217edd624bf2513a91b2b5a45",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-250-metrics.json": "c95d4d8bd8ca2c2837871c0081e20367acebd54f145b4ef827fe0d061fe6b4ad",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-300-metrics.json": "8d6f600561dccf1b1c5deb533360a2b9c0ad6160eab43fecef88cdb6e5c3a3b0",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-350-metrics.json": "98ed08dbbb1b64fa35e00fac77bebd3b050cad0fde3468f393faaea1f6b89520",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-400-metrics.json": "be38c5c7e16a55d8aaa145cfb7c701e1c4f43883ccb41bb9a0edd54b7e806bbf",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-450-metrics.json": "37201320b8546f253f6415163235f8f8d1a08dba977215c8509c6592bfe057ee",
+    "results/emma-v1/length-penalty-long-4gpu-v1/validation-500-metrics.json": "dc02b5993faafe0dfc9394647a7c3cf9d57b52f1edfb147f8d16e9bd4304195e",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-0-metrics.json": "7f5070d962024735e8871d69ce03f4cc984ac1a9325d4a93295ffe53169b6209",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-50-metrics.json": "507dce92e0ed68ab42d2037015d2eb0ca11fc705afea6f479cc08c4f7c8e120c",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-100-metrics.json": "55d2daa0734ce5289fb65c92febc2316f9eeafd8a57e38d7b2b722779efda725",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-150-metrics.json": "ea1fbe8c3576d491c18ef5cd8b0d7ed6b5a01cb810add93c45978c27dd00f65a",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-200-metrics.json": "67928b577d592e2172be27f8c2d66ca119a30e95d9471785a220274b6365af1c",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-250-metrics.json": "c9e24b84986e304a2f89b2f4942cb43cd2ae4398ff030af00afcab063ff2ae79",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-300-metrics.json": "2cf114b800624df8df7f35c036a6f75cf2a388ae0bf15e4689dd9c692b412a89",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-350-metrics.json": "bdc2919cf9add038c7a99baafd88572c0947c340d9d09ae1046334569790a09f",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-400-metrics.json": "82021f4a2bd164e7847158c41da3c7446a5ae12dfc8bf9a907e103b48ab52954",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-450-metrics.json": "22bf56703b044ebc31912959a849b70445715210b7fe844fb535516359335bee",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-500-metrics.json": "c540954f1e7bd8a58258a3efefffa57ef1a57122de5a5e209b08329ffaa2f54b",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-550-metrics.json": "9ceb9686ddd15105f2bf6843ca605fa7d45c67e77b52b64e6cbcd24a5d72fa48",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-600-metrics.json": "db2d6b1f174e267b90b341bbdd298fe06a09350db028dc845a22c2fa7368427a",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-650-metrics.json": "b6c928214d89255237e29cb0427e32d43945c1f9f4e9eb12eec609e36ee993c4",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-700-metrics.json": "2cfe15645912147eeffbc13a9ea35444315e3f90d228737fdb7079a2a4d0c63e",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-750-metrics.json": "849368b45e85ccbab990d59c0fd1cfbd007410e4c33a24edcb65272869f4c58d",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-800-metrics.json": "b4f16053267b0ab72cffaf72e29e3f1132ad2614c357c541ff38393ea081146f",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-850-metrics.json": "7515b8d13497e1772e6319dfa2ac077698dee766738f6e5908b25ab232afb733",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-900-metrics.json": "7a71a0718892595dd583862005ebe947f35e2305141676382f650459c2b18dc6",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-950-metrics.json": "d71c7525cb294ba27d365eb8e343338c3fa873395de41e7c232e1c5a9a032624",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/validation-1000-metrics.json": "d3b133c51939bb3365a64b147b6102a8cc034833c07751ad0698f8cf51671b2a",
+    "results/sft-v1/training/run_config.json": "3a31c9c039828302474592d3d80c480d2777e5d469bb784e383b237cf6944052",
+    "results/rl-v1/training/run_config.json": "49ebb771b86ccc87ddc51598098f141df8b01c275321fc2120b5bf9efdc956f6",
+    "results/sft-v1/data-manifest.json": "b6e8068a22e36610b42d2226208b2362fa539b72a6a2c033fcb70bdac2b2095d",
+    "results/rl-v1/provenance.json": "bea6e3580586c9ed1ac2f335eb6be0b3cb8c3447b8ca6b4662d3d511ce54db82",
+    "results/passage-rl-v1/corpus/manifest.json": "38d848a748bad79d55505b38fa9070704af9a4a46395c7333cdb4d131a42ec67",
+    "results/passage-rl-v1/ddp/run_config.json": "121754cb54ac269b38e70e6d28fee0a1de2132665b21b7ce41022cddce105ae3",
+    "results/passage-unigram-v1/run_config.json": "1e88921fed9b4ae4118388efedea1003943ee470953192f7717f954243f6a2b8",
+    "results/emma-v1/data-manifest.json": "74a2c0d2139c65fcbd6b7ca795e03f71e8723a0032369ac307a0965a0309dd13",
+    "results/emma-v1/reinforce-long-4gpu-v1/run_config.json": "0114b89713bdb6fa9af6aedbef7cc73122e1b97a7fd78898624364a36ee2c406",
+    "results/emma-v1/length-penalty-long-4gpu-v1/run_config.json": "cde98a20fdfe778af3156a2482d7b7c097581a85fae00dd9f8390a2f93ce1acd",
+    "results/emma-v1/stronger-word-kl05-1000-4gpu-v1/run_config.json": "6b354c6aa0328aa191bbaec6f1957c092788b5ec1863f45cf7b566762fc1da89"
+  },
+  "normal_display_case": {
+    "id": "test-00000",
+    "family": "normal",
+    "parameters": {
+      "mean": 6.38573,
+      "std": 3.98821
+    },
+    "category": "unseen_parameters",
+    "prompt": "Sample exactly one number from a normal distribution with mean 6.38573 and standard deviation 3.98821. Output only the number.\nAnswer:\n"
+  },
+  "scope": "Numerical PMFs, Shakespeare and Emma only; feedback draft, not submitted"
+}

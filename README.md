@@ -6,6 +6,17 @@ This repository records numeric SFT and batch-KL RL, Shakespeare passage RL, and
 
 See [References and acknowledgments](#references-and-acknowledgments) for the papers, original blog, datasets, models, and implementations informing this work.
 
+## Feedback paper draft
+
+The November 28, 2026 manuscript covers numerical PMFs, Shakespeare word/bigram
+matching, and the completed Emma studies through the stronger-KL 1,000-step run.
+It includes the mathematics, results, figures and limitations, and is an informal
+feedback draft, not a submitted paper.
+
+- [Read the PDF](paper/feedback-draft/stochtune-feedback-draft.pdf)
+- [Download the LaTeX source bundle](paper/feedback-draft/stochtune-feedback-latex.zip)
+- [Browse the manuscript source and build instructions](paper/feedback-draft/README.md)
+
 ## What has actually been run
 
 | Stage | Starting policy and signal | Completed budget | Outcome |

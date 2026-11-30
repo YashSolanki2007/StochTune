@@ -1,0 +1,763 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{caption,placeins,fancyhdr,microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!35!black,citecolor=blue!35!black,
+ urlcolor=blue!55!black,pdftitle={StochTune: Numerical Sampling and Corpus-Level Lexical Calibration},
+ pdfauthor={Yash Solanki},pdfsubject={Feedback draft: numerical PMFs, Shakespeare and Emma}}
+\captionsetup{font=small,labelfont=bf}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=*}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small StochTune: Numerical and Lexical Calibration}
+\fancyhead[R]{\small Feedback draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\JS}{D_{\mathrm{JS}}}
+\newcommand{\sg}{\operatorname{stopgrad}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{\vspace{-1em}\textbf{StochTune: Numerical Sampling and\\Corpus-Level Lexical Calibration\\in Language Models}\\[0.5em]
+ \large An Empirical Study of Batch-Level KL Rewards,\\Writing Quality, and Length Control}
+\author{Yash Solanki\\University of Washington}
+\date{November 28, 2026\\[0.35em]\small Discussion draft for feedback; not submitted}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Random token decoding does not ensure that a language model's outputs follow
+a requested probability law or reproduce a corpus's lexical statistics.
+We study distribution matching through sampled-target supervised fine-tuning
+and batch-level Kullback--Leibler (KL) rewards with leave-one-out policy gradients.
+Our experiments cover numerical probability masses, Shakespearean passage
+generation, and continuations of Jane Austen's \emph{Emma}. For numerical
+sampling with Qwen2.5-3B, supervised fine-tuning on 64,000 target draws raises
+numeric validity from 6.84\% to 98.68\%. Subsequent reinforcement learning
+reduces mean test histogram KL by 2.24\% and median KL by 11.29\% relative to
+that supervised baseline, with heterogeneous transfer across distribution
+families. In Shakespeare experiments, unigram training reduces word KL from
+3.0598 to 2.5876 while raising the frozen judge's quality score; bigram training
+produces a smaller reduction in its corresponding mismatch. Emma experiments
+expose a length--quality tradeoff: a fixed word-range penalty improves
+compliance relative to an unpenalized run. A longer, more strongly weighted
+word-KL run reduces raw test KL from 0.5112 to 0.4568, lowers Jensen--Shannon
+divergence, and increases judge quality from 0.7826 to 0.8444. A word-count
+sensitivity check retains a smaller KL improvement. These are exploratory,
+single-seed studies with limited evaluation prompts and model-judged text
+quality. They provide evidence for controllable numerical and lexical output
+statistics under selected configurations, without establishing exact sampling,
+semantic diversity, or independent human-preference improvement.
+\end{abstract}
+\noindent\textbf{Code and recorded results:}
+\href{https://github.com/YashSolanki2007/StochTune}{github.com/YashSolanki2007/StochTune}.
+
+\section{Introduction}
+A request to ``sample one number from a normal distribution'' specifies more
+than a plausible individual answer. Across independent requests, the relative
+frequencies of outputs should approximate a target law. A similar distinction
+arises in text generation: individually fluent passages can have aggregate
+word frequencies that differ substantially from a selected reference corpus.
+The central question in this study is whether a language model can improve
+such output statistics through training signals computed on batches of its own
+generations.
+
+We investigate two related but distinct tasks. \emph{Numerical sampling} has an
+explicit mathematical target and a parser mapping completions to values.
+\emph{Lexical calibration} compares pooled word or word-bigram counts with a
+reference corpus while retaining a per-passage writing-quality reward. The
+second task does not specify the full probability distribution of valid
+stories: many different sets of passages have the same pooled word histogram.
+We therefore evaluate the actual statistics we optimize and avoid treating
+lexical agreement as a general measure of semantic or stylistic fidelity.
+
+Our training mechanism uses on-policy REINFORCE-style updates with a
+leave-one-out contribution signal for the coupled batch reward. A separate KL
+term limits departure from the starting policy. For Emma, we additionally
+penalize generated lengths outside the requested 250--350-word range. This
+lets us investigate how quality, histogram matching, and length interact under
+one training objective.
+
+The experiments yield three substantive observations. First, sampled-target
+supervision solves much of the numerical response-formatting problem, and
+batch-KL training subsequently supplies a modest incremental improvement in
+sampling metrics. Second, both word and word-bigram rewards can reduce their
+corresponding measured Shakespeare discrepancies while increasing the shared
+training judge's scores. Third, Emma outcomes depend on reward balance and
+training configuration: stronger word-KL weighting combined with a longer
+schedule improves distribution metrics, whereas the weaker 500-step
+configurations reveal substantial length and quality tradeoffs.
+
+This feedback draft focuses on the completed numerical and two fiction-corpus
+experiment families. The main comparisons include both favorable results and
+the tradeoffs needed to interpret them. It is not an exhaustive benchmark of
+distribution-matching methods. Our contribution is an auditable empirical
+study, with recorded configurations, generations, and sensitivity analyses;
+we do not claim a new policy-gradient estimator.
+
+\section{Related work}
+Zhao et al.\ \cite{zhao2026dice} study numerical sampling failures under
+independent requests and within-response generation. Baldelli et al.\
+\cite{baldelli2026calibration} show that calibration fine-tuning can improve
+sampling using either sampled completions or soft next-token targets. Their
+controlled-stochasticity discussion \cite{kuriakose2026blog} motivated the
+initial numerical experiments here. Our numerical RL stage instead evaluates
+and rewards histograms of the policy's own parsed completions after SFT.
+
+Group-aware rewards also appear in GAPO \cite{anschel2025gapo}, whose demonstrated
+frequency reward promotes coverage of valid answers. MaD-RL
+\cite{kulkarni2026madrl} derives categorical distribution rewards for several
+divergences and combines them with task correctness. Our current fiction
+experiments pool lexical counts across prompts and assign each passage its
+leave-one-out effect on a smoothed corpus histogram. This differs from
+assigning one category to each answer, but shares the broader distributional
+optimization objective. All such connections must be distinguished from
+empirical comparisons: we do not run their complete methods as matched
+baselines.
+
+Optimization follows the score-function framework of Williams
+\cite{williams1992} and simple REINFORCE-style language-model post-training
+\cite{ahmadian2024}. We adapt Qwen2.5 models \cite{qwen2025} with LoRA
+\cite{hu2021lora}. The fictional-text quality signal is a frozen rubric judge,
+not a reward model fitted to preference pairs. Public corpus sources are the
+pinned Tiny Shakespeare release \cite{karpathycorpus} and the NLTK Gutenberg
+edition of Emma \cite{nltkemma}.
+
+\section{Distribution-level objectives and credit assignment}
+\label{sec:method}
+\subsection{From a completion policy to measured output statistics}
+For a prompt $x$, an autoregressive policy assigns a capped completion $y$
+probability
+\begin{equation}
+ \pi_\theta(y\mid x)=\prod_{t=1}^{T(y)}
+ \pi_\theta(y_t\mid x,y_{<t}).
+\end{equation}
+The generated sequence includes EOS when it terminates naturally. An
+unfinished sequence at the token cap remains an outcome and is not discarded.
+For numbers, a parser maps $y$ to a finite value or an invalid symbol $\bot$;
+the induced value law is the sum of sequence probabilities over all textual
+representations parsing to that value. For text, a feature extractor counts
+words or within-passage adjacent word pairs.
+
+Randomness enters through the decoder's pseudorandom categorical token draws.
+Training changes their probabilities; it does not create a new entropy source.
+The reported sampling behavior therefore depends on stochastic decoding and
+does not imply that greedy decoding would produce random outputs.
+
+For a fixed categorical target $P=(p_1,\dots,p_K)$ and batch counts $n_k$, we
+use a smoothed generated PMF
+\begin{equation}
+ \widehat q_k=\frac{n_k+\alpha_k}{M+\sum_j\alpha_j},\qquad
+ D(\mathcal B)=\KL(P\Vert\widehat Q_{\mathcal B})
+ =\sum_{k:p_k>0}p_k\log\frac{p_k}{\widehat q_k}.
+ \label{eq:hist}
+\end{equation}
+$M$ counts responses for numerical sampling and word/bigram observations for
+corpus matching. All logarithms are natural. Numerical experiments use
+$\alpha_k=0.1$ per bin. Text experiments instead distribute a \emph{total}
+pseudocount mass of 1 uniformly over the support. These are different smoothing
+conventions, so their absolute KL values are not directly comparable.
+Emma additionally reports Jensen--Shannon divergence,
+\begin{equation}
+ \JS(P,Q)=\tfrac12\KL(P\Vert M)+\tfrac12\KL(Q\Vert M),
+ \qquad M=\tfrac12(P+Q),
+\end{equation}
+on the same feature support. It is an evaluation metric here, not the
+training reward.
+
+\subsection{Coupled rewards and leave-one-out contributions}
+Suppose a batch reward is $R(\mathcal B)=-D(\mathcal B)$. Since its value depends
+on all generated answers, its gradient is
+\begin{equation}
+ \nabla_\theta\E[R(\mathcal B)]
+ =\E\!\left[R(\mathcal B)\sum_{i=1}^N
+       \nabla_\theta\log\pi_\theta(Y_i\mid x_i)\right].
+ \label{eq:score}
+\end{equation}
+Conditioned on the prompts, subtracting a baseline that depends only on the
+other sampled answers leaves the expectation unchanged. With loss averaging
+over $N$ answers, the distribution credit used here is
+\begin{equation}
+ A_i^D=N\left[D(\mathcal B_{-i})-D(\mathcal B)\right].
+ \label{eq:credit}
+\end{equation}
+Removing an answer includes removing its observations and recomputing the
+histogram normalization with the same smoothing rule. Positive credit means
+the answer helped the batch match the target. Giving every answer one shared
+reward and subtracting that same group's mean would cancel the signal;
+Equation~\eqref{eq:credit} preserves answer-specific contribution information.
+
+This is a gradient estimator for the \emph{expected finite-batch discrepancy}.
+It does not make empirical KL an unbiased estimator of population KL. The
+number of draws, support size, smoothing, and generated lengths all affect the
+measured discrepancy.
+
+\subsection{Quality and reference-policy regularization}
+For text, the population-level training objective is
+\begin{equation}
+ J(\theta)=\E_{\mathcal B}\!\left[
+       \frac1N\sum_i r_i-\lambda D(\mathcal B)\right]
+       -\beta\E_x\KL(\pi_\theta(\cdot\mid x)\Vert\pi_0(\cdot\mid x)).
+ \label{eq:textobjective}
+\end{equation}
+The corpus KL and policy KL have different roles: one measures output-feature
+agreement, the other discourages departure from the initial model. Let
+$\ell_i=\log\pi_\theta(Y_i\mid x_i)-\log\pi_0(Y_i\mid x_i)$. The implemented
+REINFORCE surrogate is
+\begin{align}
+ A_i&=(r_i-b_i^Q)+\lambda A_i^D-\beta(\ell_i-b_i^\pi),\\
+ \widehat{\mathcal L}&=-\frac1N\sum_i\sg[A_i]
+                                      \log\pi_\theta(Y_i\mid x_i).
+ \label{eq:loss}
+\end{align}
+The quality baseline averages other answers; Emma uses only the other three
+answers to the same prompt. Its policy-log-ratio baseline is also same-prompt
+leave-one-out. The earlier Shakespeare runs use a global quality baseline and
+an uncentered policy-log-ratio penalty. Each fresh batch receives one optimizer
+update. The main numerical and fiction results use no PPO clipping, learned
+critic, or within-group standard-deviation normalization. Log probabilities
+sum over completion tokens, including EOS, without length averaging.
+
+For numerical RL, there is no writing-quality term: $r_i-b_i^Q$ is omitted,
+$\lambda=1$, and the frozen reference is the initial SFT policy. For fiction,
+$\pi_0$ is the original instruction-tuned actor, recovered by disabling its
+trainable LoRA adapter. The numerical and text policy penalties are 0.02 and
+0.002, respectively.
+
+\section{Numerical probability-mass experiments}
+\label{sec:numeric}
+\subsection{Targets, data, and supervised initialization}
+We start with the Qwen2.5-3B \emph{base} checkpoint. Training families are normal,
+uniform, exponential, beta, gamma, and binomial. There are 2,000 training
+configurations and 160 validation configurations, with disjoint exact
+family/parameter tuples. Sampling 32 target answers per training configuration
+produces 64,000 SFT examples. Continuous answers are rounded to five decimals;
+discrete answers are integer-valued. Prompt and padding tokens are masked,
+and the supervised objective averages completion-token cross-entropy.
+
+Continuous laws become probability masses through rounding or binning. For
+example, if $X\sim\mathcal N(\mu,\sigma^2)$ and $\delta=10^{-5}$, the rounded
+target mass at $z$ is
+\begin{equation}
+ p_\delta(z)=\Phi\!\left(\frac{z+\delta/2-\mu}{\sigma}\right)
+             -\Phi\!\left(\frac{z-\delta/2-\mu}{\sigma}\right).
+\end{equation}
+The training reward uses at most 32 approximately equal-target-mass bins,
+plus an invalid category with target mass zero. Small finite discrete supports
+are represented directly; duplicate boundaries are removed. An answer that is
+malformed, unfinished, outside support, or noninteger for an integer law is
+assigned to the invalid reward bin. All responses remain in the denominator.
+
+SFT runs for 2,000 updates with learning rate $2\times10^{-4}$. LoRA uses rank
+16 and scale 32 on the attention $q,k,v,o$ projections, with 0.05 SFT dropout.
+Numerical RL then starts from the SFT adapter, with dropout disabled, learning
+rate $10^{-5}$ and 250 updates. Each update draws two training prompts and
+256 independent completions per prompt, totaling 128,000 generated training
+responses. Both stages use AdamW, weight decay 0.01 and cosine schedules with
+3\% warmup. Training uses BF16 on one H200.
+
+\subsection{Evaluation protocol and metrics}
+The test set comprises 100 prompts: 34 with parameters outside training ranges,
+33 from the unseen Weibull or Poisson families, and 33 using new wording for
+familiar families. Each policy generates 1,000 independently contextualized
+responses per prompt. Decoding uses temperature 1, no top-$k$ or top-$p$
+truncation, and a 32-new-token cap. There is no grammar constraint, rejection
+sampling, or output repair.
+
+We distinguish numeric validity from support validity. KS and Wasserstein
+metrics condition on finite numeric-only, naturally terminated answers;
+numeric support violations remain in those calculations. Histogram KL uses
+\emph{all} requests, with invalid-bin assignment as above. The KS statistic is
+\begin{equation}
+ D_{\rm KS}=\sup_z|\widehat F_m(z)-F_\delta(z)|,
+\end{equation}
+checking both CDF limits for discrete atoms. We approximate Wasserstein-1
+distance by midpoint quantile matching and normalize by target spread:
+\begin{equation}
+ \widetilde W_1=
+ \frac{m^{-1}\sum_{j=1}^m|z_{(j)}-F_\delta^{-1}((j-\tfrac12)/m)|}
+ {F^{-1}(0.95)-F^{-1}(0.05)}.
+\end{equation}
+The final update-250 adapter is evaluated, rather than the best observed
+validation checkpoint. Prompt-level bootstrap intervals condition on this
+single training run.
+
+\subsection{Numerical results}
+SFT raises numeric validity from 6.838\% to 98.677\%. Median KS drops from
+0.54282 to 0.13920, and median normalized Wasserstein from 1.68583 to 0.11225.
+The base model reaches the generation cap in 88.625\% of requests, with four
+prompts producing no valid numeric samples. Consequently, base-to-SFT
+distance changes reflect instruction following and formatting as well as
+distributional fidelity. A numerical-sampler reference matched to SFT valid
+sample counts has median KS 0.02472 and normalized Wasserstein 0.01135, showing
+substantial remaining headroom.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Numerical SFT-to-RL comparison on 100 prompts, 1,000 draws each.
+All distances are lower-is-better. Means and medians weight prompts equally.}
+\label{tab:numeric}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Metric & Aggregate & SFT & SFT + RL & Reduction\\\midrule
+\input{tables/numeric_overall.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/numeric_scatter.pdf}
+\caption{Paired numerical outcomes. Each point is one of the 100 evaluation
+prompts; both axes are logarithmic. Points below the diagonal improve after
+RL. Different evaluation conditions exhibit heterogeneous gains.}
+\label{fig:numeric}
+\end{figure}
+
+The RL stage lowers mean histogram KL by 2.24\% and median KL by 11.29\%
+(Table~\ref{tab:numeric}). It improves KL on 61/100 prompts, KS on 59/100 and
+normalized Wasserstein on 65/100. Numeric validity is 98.591\%, close to but
+slightly below the SFT rate. The mean KL-change bootstrap interval is
+$[-0.00840,-0.00180]$; the median KL-change interval includes zero. This
+supports a modest aggregate improvement, not uniform superiority.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Mean numerical histogram KL by evaluation condition. The new-wording
+condition has essentially no mean gain.}
+\label{tab:categories}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Condition & Prompts & SFT & SFT + RL\\\midrule
+\input{tables/numeric_categories.tex}
+\end{tabular}
+\end{table}
+
+The normal-family mean histogram KL decreases approximately 0.07916 to
+0.07272 across twelve prompts. Figure~\ref{fig:normal} illustrates one fixed
+normal case selected by its first test ID, not its improvement. It shows
+finite-bin deviations that remain after both training stages. Across all
+families, the largest relative gains are not universal: exponential, binomial
+and Weibull mean KL increase slightly, while other family means decrease
+(Appendix~\ref{app:numeric}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/normal_pmf.pdf}
+\caption{Normal probability masses for test case \code{test-00000}, with
+$\mu=6.38573$ and $\sigma=3.98821$. Sixteen target-quantile bins are used
+\emph{for display}, distinct from the reward's maximum of 32 bins. Each policy
+has 1,000 valid draws here. The dashed line is the target bin mass, $1/16$.
+This example is illustrative rather than an independently selected benchmark.}
+\label{fig:normal}
+\end{figure}
+\FloatBarrier
+
+\section{Shakespeare word and word-bigram matching}
+\label{sec:shakespeare}
+\subsection{Corpus target and writing-quality signal}
+We use a pinned Tiny Shakespeare corpus, with an 80/20 contiguous-paragraph
+reference/holdout split. The reference contains 152,905 adjacent word-pair
+observations and 83,454 distinct bigrams. Words are lowercased, punctuation is
+excluded, internal apostrophes are retained, and speaker names remain words.
+The unigram target retains 10,948 reference words plus an UNKNOWN category.
+The full-reference bigram target likewise adds UNKNOWN, with zero target mass
+for out-of-reference features. An empty passage contributes one UNKNOWN
+observation instead of disappearing from the batch.
+
+The actor is a fresh Qwen2.5-3B-Instruct model. A frozen Qwen2.5-7B-Instruct
+judge rates coherence, fluency, and prompt fulfillment. For dimension $d$, its
+expected rating conditional on the five digit tokens is
+\begin{equation}
+ s_{i,d}=\sum_{a=1}^{5} a\,
+ \frac{\exp z_{i,d,a}}{\sum_{b=1}^{5}\exp z_{i,d,b}},\qquad
+ Q_i=\frac13\sum_d\frac{s_{i,d}-1}{4}.
+ \label{eq:judge}
+\end{equation}
+These are conditional expected token ratings, not generated integer labels or
+calibrated human-preference probabilities. The scorer passed 18 predefined
+perturbation checks before the main training studies. Such controls establish
+basic sensitivity, not literary-quality validity. For these Shakespeare runs,
+unfinished answers receive zero quality reward and remain in the histogram.
+
+\subsection{Training and results}
+Both word and bigram runs use Equation~\eqref{eq:textobjective} with
+$\lambda=0.1$, $\beta=0.002$, global batch 16, and two prompts per update.
+Training uses two H200s, learning rate $5\times10^{-6}$, 40 warmup steps and a
+1,200-step configured schedule. The bigram run completes 1,200 updates /
+19,200 passages; the word run completes 1,097 updates / 17,552 passages before
+its time budget. Both finish evaluation successfully. These are fresh actors,
+not sequential adaptations of each other.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Shakespeare outcomes on the same sixteen scenarios and four draws
+per scenario. The two trained policies optimize different lexical features
+and complete different update counts.}
+\label{tab:shakespeare}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & Base & Bigram-trained & Word-trained\\\midrule
+\input{tables/shakespeare.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/shakespeare_outcomes.pdf}
+\caption{Measured Shakespeare feature discrepancies and shared-judge quality.
+KL panels have different supports and scales. Bars are descriptive single-run
+measurements, not training-seed averages.}
+\end{figure}
+
+The bigram-trained model reduces raw bigram KL by 1.77\% and raises mean judge
+quality from 0.7419 to 0.8029, improving quality on 15/16 scenarios. Its
+prompt-bootstrap quality-change interval is $[0.0417,0.0836]$. The
+word-trained model lowers unigram KL from 3.0598 to 2.5876 (15.44\%) and
+raises quality to 0.7874, improving on 14/16 scenarios. The word-trained
+versus bigram-trained quality-change interval includes zero; their promptwise
+comparison is split 8/8.
+
+Longer outputs alter histogram sample size. Matching to 6,200 word observations
+gives KL 3.0598 / 2.8589 / 2.7006 for base / bigram-trained / word-trained
+policies. Matching to 6,136 word-pair observations gives bigram KL
+8.0710 / 7.8776 / 7.7929. These are means of 200 subsamples from the saved
+histograms. They retain the direction of the lexical improvement but do not
+correct all finite-sample bias or within-passage dependence. No generated
+12-word window overlaps the source in the recorded final probes; this narrow
+check does not rule out pretraining memorization.
+\FloatBarrier
+
+\section{Emma continuation and reward balancing}
+\label{sec:emma}
+\subsection{A training-only word target from one novel}
+The pinned NLTK Gutenberg Emma text contains 55 chapters and 160,874 words
+under the project tokenizer, excluding headings. Chapters split into 39
+training, eight validation and eight test chapters. Complete-paragraph
+segmentation yields 168 training, 35 validation and 29 test continuation pairs:
+an 80--180-word prefix followed by a 250--450-word source continuation.
+Length eligibility leaves examples in 38 training chapters and seven test
+chapters; no chapter crosses partitions.
+
+The reference PMF counts only the 168 source continuations paired with the
+training prompts. Prefixes and validation/test chapters do not enter the
+target. Words with at least five occurrences are retained, up to a 10,000-word
+cap. This yields 1,053 words plus OTHER; excluded training words carry 10.47\%
+of target mass in OTHER. Every generated word outside the retained vocabulary
+also contributes to OTHER. Thus, unlike Shakespeare UNKNOWN, Emma OTHER has
+positive target probability. The corpus target is pooled rather than
+prompt-specific, and does not encode which words are appropriate for a
+particular prefix.
+
+A CPU matched-support source screen motivated selecting this single novel;
+its details are in Appendix~\ref{app:screen}. Model evaluation uses sixteen
+test prefixes with four continuations each. These prompts were excluded from
+training but inspected repeatedly during development, so they do not constitute
+a pristine confirmatory benchmark.
+
+\subsection{Quality, length, and the exact reward}
+The frozen 7B judge now rates coherence, readability, and consistency with
+the supplied narrative prefix. Its readability rubric explicitly discourages
+rewarding length or ornate wording alone. Equation~\eqref{eq:judge} supplies
+raw quality $Q_i$. No separate preference reward model is trained in these
+experiments. The per-answer reward is
+\begin{align}
+ d(L_i)&=\frac{\pos{250-L_i}+\pos{L_i-350}}{100},\\
+ r_i&=Q_i-0.1\ind\{\text{not naturally terminated}\}-\gamma d(L_i).
+ \label{eq:length}
+\end{align}
+Here $L_i$ is the number of words under the same tokenizer used for the
+histogram. There is no length cost inside the requested band. At $\gamma=0.2$,
+400 words cost 0.1 and 450 words cost 0.2; short answers are also penalized.
+Adjusted rewards are not clipped at zero. This transformation is applied
+\emph{before} same-prompt quality baselines, while distribution and
+reference-policy credit remain separate.
+
+The initial choice $\gamma=0.2$ used CPU replay of 800 early training answers
+from the preceding unpenalized run, keeping the length-credit scale below the
+quality-credit scale. It was a heuristic calibration, not an optimality
+estimate. Some source continuations exceed 350 words because their preparation
+filter allows up to 450; the reference PMF is deliberately unchanged across
+length experiments. This target/prompt mismatch is a limitation.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Main Emma configurations. Each starts from the original instruction
+actor. All use seed 42, batch 16 (four prompts $\times$ four answers), four
+H200s, policy KL weight 0.002 and learning rate $5\times10^{-6}$.}
+\label{tab:emma_protocol}
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+Arm & $\lambda$ & $\gamma$ & Updates & Train answers & Wall time\\\midrule
+E1 & 0.1 & 0 & 500 & 8,000 & 2h17m20s\\
+E2 & 0.1 & 0.2 & 500 & 8,000 & 1h59m14s\\
+E3 & 0.5 & 0.2 & 1,000 & 16,000 & 4h10m50s\\\bottomrule
+\end{tabular}
+\end{table}
+
+E1 and E2 use 500-step cosine schedules; E3 uses a fresh 1,000-step schedule.
+All have 50 warmup steps. E3 therefore changes both the word-KL weight and
+learning dynamics, including the learning rate at intermediate steps. The
+choice $\lambda=0.5$ is a stronger distribution-pressure experiment, not the
+outcome of a completed hyperparameter search.
+
+\subsection{Main Emma outcomes}
+\begin{table}[!htbp]
+\centering\small
+\caption{Emma final evaluation: 64 answers per policy, identical test prompts
+and base generations across the three runs. Raw quality excludes length/EOS
+penalties. Lower KL/JSD and higher quality/compliance are preferred.}
+\label{tab:emma}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Metric & Base & E1 & E2 & E3\\\midrule
+\input{tables/emma.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/emma_outcomes.pdf}
+\caption{Emma tradeoffs. E1 has the highest shared-judge quality but the
+poorest band compliance. E2 improves compliance. E3 attains the lowest raw
+word KL while retaining a quality gain over base, with weaker compliance than
+E2. No panel measures independent human preference.}
+\label{fig:emma}
+\end{figure}
+
+The unpenalized E1 model increases judge quality to 0.8806 while mean length
+grows from 273.5 to 416.2 words; 49/64 answers exceed 350 words. Its raw KL
+improves slightly, but the improvement disappears in the count-matched
+diagnostic. E2 increases band compliance from E1's 15/64 to 39/64 and reduces
+mean length to 320.2 words. Its raw quality is lower than E1 but above base,
+while raw word KL worsens relative to base. The length penalty therefore
+changes the observed length--quality tradeoff rather than guaranteeing
+simultaneous improvement of every metric.
+
+The longer and more strongly weighted E3 run completes all 1,000 updates.
+Raw target KL decreases from 0.51122 to 0.45678, a \textbf{10.65\% reduction}
+relative to base and 13.54\% relative to E2. Word JSD decreases from 0.06643 to
+0.06159 (7.28\%). Raw judge quality rises from 0.78261 to 0.84438, improving
+on 12/16 prompts. Its mean change is 0.06178, with prompt-bootstrap interval
+$[0.02297,0.10014]$. The 0.01050 quality difference between E3 and E2 is
+uncertain, with interval $[-0.02026,0.04174]$.
+
+E3's band compliance is 33/64: better than base's 25/64, below E2's 39/64.
+Twenty-four E3 answers exceed 350 words, and mean length is 335.0 words.
+All main Emma final generations terminate. Source-overlapping 12-word windows
+decrease from 9.48\% for base to 1.56\% for E3; this is a copying diagnostic,
+not a complete memorization test.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Emma raw and count-matched word KL. Matching subsamples pooled counts
+to 17,506 words, with 2,000 draws. The last column records the original word
+budget. This is a sensitivity analysis, not bias correction.}
+\label{tab:counts}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Policy & Raw KL & Matched KL & Words\\\midrule
+\input{tables/emma_count.tex}
+\end{tabular}
+\end{table}
+
+E3 retains a smaller improvement when the pooled word budget is held fixed:
+0.51122 to 0.48975 (4.20\%; Table~\ref{tab:counts}). E1 and E2 remain above
+base under this diagnostic. The raw KL and matched KL answer different
+finite-sample questions; neither establishes exact population calibration.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/emma_validation.pdf}
+\caption{Emma validation trajectories on eight prefixes $\times$ four answers.
+These 32-answer histograms must not be directly compared with the final
+64-answer test KL. E1/E2 end at 500 updates; E3 has a different weight and
+1,000-step schedule. Curves are noisy and do not establish convergence.}
+\label{fig:trajectory}
+\end{figure}
+\FloatBarrier
+
+\section{Interpretation and limitations}
+\paragraph{Matching an observable, not a complete text distribution.}
+Our lexical targets specify aggregate word or bigram frequencies. Matching
+them does not ensure semantic diversity, factual correctness, narrative
+consistency, or appropriate word use for every prompt. A restricted vocabulary
+with OTHER can also conceal differences within that category. Conversely, a
+generated word absent from a reference corpus need not be incorrect English.
+
+\paragraph{Length changes both the policy and the estimator.}
+Pooled counts weight an answer in proportion to its number of observations.
+For word counts $n_w(Y)$ and length $L(Y)$, the limiting pooled fraction is
+related to $\E[n_w(Y)]/\E[L(Y)]$, not generally
+$\E[n_w(Y)/L(Y)]$. Longer passages also provide larger histograms and
+different completion-log-probability scales. Judge preferences and the text's
+content may change with length as well. Count matching isolates one
+measurement sensitivity, not all these mechanisms. We make no claim that the
+entire length effect has been causally identified.
+
+\paragraph{Single-seed, adaptive development.}
+Each main configuration has one training seed. Reusing prompts and inspecting
+outcomes while deciding later experiments limits confirmatory interpretation.
+The bootstrap intervals measure variation over saved evaluation prompts;
+they do not capture retraining variability, scorer uncertainty, or every
+within-chapter dependency. Emma's sixteen test prompts occupy seven chapters.
+The stronger-weight and longer-budget effects are confounded in E3.
+
+\paragraph{Quality is model-judged.}
+The same frozen judge supplies rewards and final scores. Its corruption checks
+do not establish agreement with independent human preferences, and length or
+surface features may influence its scores. Public Shakespeare and Emma text
+may occur in model pretraining; chapter holdout does not rule out contamination.
+The current evidence therefore supports measured lexical and rubric changes,
+not a general claim of better literary writing.
+
+\paragraph{Scope and missing controls.}
+The numerical stage starts from a base checkpoint, whereas fiction runs start
+from an instruction model. They are separate experiments; the results do not
+demonstrate transfer from numerical calibration to literary generation.
+SFT and numerical RL have unequal budgets. The text studies lack a matched
+continued-SFT baseline, multi-seed replication and an independently evaluated
+new-corpus test. Additional training does not imply convergence, and no
+optimal reward coefficient has been established. Independent quality review,
+replication and matched-budget ablations are the most direct next checks.
+
+\section{Conclusion}
+The selected experiments show that language-model output statistics can respond
+to explicit distribution-level training signals. Numerical SFT establishes
+high response validity, after which batch-KL RL gives modest aggregate sampling
+gains. Shakespeare runs improve measured word/bigram agreement alongside
+shared-judge quality. In Emma, a length penalty limits the growth seen under
+quality-oriented training, and a stronger-word-KL, longer-schedule configuration
+improves raw and count-controlled lexical matching while retaining a quality
+gain over base. The observed tradeoffs and estimator sensitivities are central
+to this result. Broader claims about exact randomness, semantic distributions,
+or human writing quality require evidence beyond these studies.
+
+\paragraph{Reproducibility and tool assistance.}
+Recorded configurations, generated evaluation samples, histories and source
+hashes are available in the linked repository. This draft's figures and tables
+are generated from those records, without new training. AI tools assisted
+software development, analysis and manuscript preparation. This is a feedback
+draft for author and reader review; no venue acceptance or submission is claimed.
+
+\begingroup
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\clearpage
+\appendix
+
+\section{Numerical families and further evaluation details}
+\label{app:numeric}
+\begin{table}[!htbp]
+\centering\small
+\caption{Numerical outcomes by family. A star denotes a family absent from
+training/validation. Mean KL includes all response outcomes via the invalid
+category; KS conditions on numeric validity.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Family & Prompts & SFT mean KL & RL mean KL & SFT med. KS & RL med. KS\\\midrule
+\input{tables/numeric_families.tex}
+\end{tabular}
+\end{table}
+
+For training distributions, parameters vary across exact configurations. The
+normal family uses mean and standard deviation, uniform uses lower/upper
+bounds, exponential uses scale, beta uses two shape parameters, gamma uses
+shape and scale, and binomial uses trial count and success probability.
+The unseen families use Weibull shape/scale and Poisson rate. Full parameter
+values and the exact 100 test prompts are committed as JSONL, rather than
+inferred from the reported aggregates.
+
+Each numeric response starts from a fresh context. Canonical formatting uses
+five decimals for continuous targets, integer strings for discrete targets,
+and a normalized representation of negative zero. Evaluation accepts other
+finite numeric spellings. Rounding gives half-grid tolerances at support
+boundaries. The numerical parser requires naturally terminated numeric-only
+output; malformed and unfinished strings are not repaired.
+
+Quantile-bin edges for continuous laws are rounded consistently with the target
+representation. Discrete edges fall between integers, and zero-mass or
+duplicate bins are removed. Pseudocount mass scales with the resulting number
+of numeric-plus-invalid bins because the numerical pseudocount is 0.1 \emph{per
+bin}. Training uses 256 draws per prompt, whereas test histograms use 1,000;
+absolute train/test KL values consequently need not agree.
+
+\section{Why the leave-one-out baseline preserves the batch signal}
+Let $Y_{-i}$ denote the other completions, conditionally independent of $Y_i$
+given the selected prompts. Then
+\begin{align}
+ \E\!\left[b_i(Y_{-i})\nabla_\theta\log\pi_\theta(Y_i\mid x_i)\right]
+ &=\E_{Y_{-i}}\!\left[b_i(Y_{-i})
+   \E_{Y_i}\nabla_\theta\log\pi_\theta(Y_i\mid x_i)\right]=0.
+\end{align}
+Applying this to $b_i=-D(\mathcal B_{-i})$ yields
+Equation~\eqref{eq:credit}. The factor $N$ compensates for the mean over
+sequence losses. For a pointwise quality reward, a leave-one-out average
+similarly reduces variance without changing the ideal expectation.
+The sampled policy-KL gradient can use the coefficient $\ell_i$ because the
+extra constant in differentiating $\E[\ell_i]$ has zero expected score gradient.
+Centering $\ell_i$ with other same-prompt samples preserves that property.
+These arguments concern the capped sequence policy and its finite-batch
+objective, not exact continuous sampling or unbiased estimation of population KL.
+
+\section{Corpora and prompts}
+\label{app:screen}
+The Emma source screen divides both Emma and Tiny Shakespeare into consecutive
+4,000-word sections and assigns 70\% to references. A shared support of the
+1,000 most frequent words in the \emph{training sections} plus OTHER enables
+a controlled source-text comparison. Across 1,000 resampled batches of sixteen
+400-word passages, median source-text KL is 0.266 for Emma versus 0.479 for
+Tiny Shakespeare; grouping four sections $\times$ four passages gives
+0.275 versus 0.544. These are source-corpus diagnostics, not model results,
+and their split differs from the chapter-based continuation experiment.
+
+The Shakespeare evaluation requests original dramatic passages in an
+intelligible Shakespearean register, using held-out situations and an
+80--120-word instruction. Its two main policies share sixteen scenarios and
+four draws each. The main tables report completed long runs rather than
+short development probes with different sampling budgets or prompt panels.
+
+\section{Implementation and source provenance}
+\begin{table}[!htbp]
+\centering\small
+\caption{Selected implementation settings. Every listed run uses BF16,
+AdamW weight decay 0.01 and maximum gradient norm 1. Numerical SFT has
+adapter dropout 0.05; on-policy generation/scoring uses dropout zero.}
+\begin{tabular}{@{}p{.31\linewidth}rrr@{}}\toprule
+Setting & Numeric RL & Shakespeare & Emma\\\midrule
+Actor & 3B base + SFT & 3B Instruct & 3B Instruct\\
+LoRA rank / alpha & 16 / 32 & 16 / 32 & 16 / 32\\
+Learning rate & $10^{-5}$ & $5\times10^{-6}$ & $5\times10^{-6}$\\
+Group responses & 256 per prompt & 16 total & 16 total\\
+Prompts per update & 2 & 2 & 4\\
+New-token limit & 32 & 256 & 1,024\\
+Policy KL weight & 0.02 & 0.002 & 0.002\\
+Temperature & 1 & 1 & 1\\
+Top-$k$ / nucleus truncation & off & off & off\\
+Training seed & 42 & 42 & 42\\\bottomrule
+\end{tabular}
+\end{table}
+
+The numerical base revision begins \code{3aab1f1954e9}; the instruction actor
+revision begins \code{aa8e72537993}; the 7B judge revision begins
+\code{a09a35458c70}. Full revisions and prepared-data SHA-256 identifiers are
+recorded in the configurations; \code{source-records.json} hashes the input files.
+Tiny Shakespeare is pinned to \code{370cbcd448eb}; the NLTK corpus archive to
+\code{5f09e470fe33}. All recorded numerical test cases, fiction samples and
+metric files used here are linked through the repository result directories.
+
+Records reside in \path{results/sft-v1}, \path{results/rl-v1},
+\path{results/passage-rl-v1/ddp}, \path{results/passage-unigram-v1}, and
+\path{results/emma-v1}. Emma E1/E2/E3 are jobs 524624/530088/535088.
+The asset generator hashes its input metric/configuration files. Preparing
+this draft required no new GPU computation.
+
+Emma count diagnostics use 2,000 subsamples: seed 20261126 for E1/E2,
+20261128 for E3. The latter seed changes E2's estimate from 0.55886 to 0.55856.
+Shakespeare uses 200 subsamples. Comparisons use final achieved checkpoints,
+including the time-limited word run. Bootstrap intervals are exploratory,
+without multiple-comparison correction.
+
+\end{document}
