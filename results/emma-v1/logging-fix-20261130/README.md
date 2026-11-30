@@ -42,7 +42,9 @@ Fixed runtime on Tillicum:
 It preserves the proposed matched control's weights and schedule, with the
 logging-only runtime fix. Its config is unapproved for GPU submission. The
 original failed runtime/logs are preserved. No replacement training allocation
-was submitted as part of this repair.
+was submitted as part of this repair. The user subsequently requested a new
+submission; [replacement job 543298](../word-kl01-1000-control-4gpu-v2/) uses
+this corrected runtime, with actual GPU authorization recorded separately.
 
 `cpu-tests.txt` records the full 57-test run; `logging-regression-tests.txt`
 records the final five tests after formatting updates. `preflight.json`,

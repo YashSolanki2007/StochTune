@@ -2,11 +2,17 @@
 
 ## Latest status (November 30, 2026)
 
+- **Replacement submitted:** job 543298, one fresh 1,000-step control on four
+  H200s, five-hour cap. Word-KL weight 0.1; quality 1, length 0.2, reference-policy
+  KL 0.002. The corrected logging path passed 57 CPU tests and live online
+  validation. At submission Slurm reports PENDING (Priority), no start estimate.
+  No new model results yet. See [replacement submission](word-kl01-1000-control-4gpu-v2/).
+
 - **Failed before RL:** matched 1,000-step control job 540959 started at
   02:09:35 Pacific and failed after 26 seconds due to a stale inherited W&B
   service socket. Zero training updates or new model results. The corrected
   runtime isolates logging services and checks online logging before model
-  loading; it is staged without a replacement GPU submission. See
+  loading; replacement job 543298 was subsequently authorized and submitted. See
   [failure records](word-kl01-1000-control-4gpu-v1/) and
   [logging fix validation](logging-fix-20261130/).
 

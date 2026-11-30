@@ -10,8 +10,8 @@ not a policy-performance result. See `controller-summary.json` and
 
 The runtime fix is documented in [logging startup validation](../logging-fix-20261130/).
 The failed runtime and original submission hashes are preserved unchanged.
-The corrected replacement runtime is prepared without GPU spending approval;
-no replacement GPU job has been submitted.
+The corrected replacement was subsequently authorized and submitted as
+[job 543298](../word-kl01-1000-control-4gpu-v2/) on November 30.
 
 This run matches completed stronger-weight job 535088's fresh 1,000-step
 schedule and changes only the scientific setting `distribution_weight` from

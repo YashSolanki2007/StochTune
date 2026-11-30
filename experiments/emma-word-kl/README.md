@@ -507,6 +507,10 @@ production never falls back to offline mode. A separate live online smoke run
 on Tillicum verified upload and server-side history with invalid inherited
 tokens. See [validation records](../../results/emma-v1/logging-fix-20261130/).
 
-The fixed runtime is staged at `experiments/emma-kl01-1000-control-4gpu-v2`
-on Tillicum with GPU authorization disabled. No replacement training allocation
-was submitted while implementing or checking this fix.
+The fixed runtime was staged at `experiments/emma-kl01-1000-control-4gpu-v2`
+on Tillicum without GPU authorization. After the user explicitly requested
+submission, **job 543298** was submitted November 30 at 11:12 a.m. Pacific.
+It is one fresh matched control, retaining all weights/sampling/schedule settings
+and the five-hour/four-H200 cap. At submission it is queued for priority with
+no start estimate. Online logging is checked before models load; results are
+pending. See [actual replacement submission](../../results/emma-v1/word-kl01-1000-control-4gpu-v2/).

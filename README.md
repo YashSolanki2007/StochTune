@@ -6,10 +6,12 @@ This repository records numeric SFT and batch-KL RL, Shakespeare passage RL, and
 
 See [References and acknowledgments](#references-and-acknowledgments) for the papers, original blog, datasets, models, and implementations informing this work.
 
-The later matched-control attempt, job 540959, failed before training on
-November 30 due to an inherited W&B service socket. The startup path is fixed
-and CPU/online logging checks pass; no replacement GPU job has been submitted.
-See [logging-fix validation](results/emma-v1/logging-fix-20261130/).
+Matched-control replacement **job 543298** was submitted November 30 after
+fixing the inherited W&B service socket that stopped job 540959 before training.
+The 1,000-step, four-H200 control uses word-KL weight 0.1 and the same remaining
+scientific settings as job 535088. At submission it is queued for priority;
+results are pending. See [submission records](results/emma-v1/word-kl01-1000-control-4gpu-v2/)
+and [logging-fix validation](results/emma-v1/logging-fix-20261130/).
 
 ## Feedback paper draft
 
