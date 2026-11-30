@@ -460,3 +460,53 @@ KL check also improves by 4.20%. Weight, horizon and LR schedule effects are
 not isolated; one seed, reused test prompts and the training judge limit the
 interpretation. Checkpoint 1,000 and W&B artifacts are saved. The grid remains
 unrun. See [final outputs](../../results/emma-v1/stronger-word-kl05-1000-4gpu-v1/).
+
+## Matched 1,000-step word-KL control (November 29)
+
+The user authorized one control matched to completed job 535088. Job **540959**
+uses word-KL weight **0.1** instead of 0.5, keeping the fresh pinned actor,
+seed 42, four H200 ranks, global batch 16, 1,000-step cosine schedule with 50
+warmup steps, learning rate 5e-6, quality weight 1, length weight 0.2,
+reference-policy KL 0.002, EOS penalty 0.1 and evaluation settings unchanged.
+The five-hour ceiling includes a 30-minute final-evaluation reserve. Expected
+elapsed time is approximately 4--4.5 hours after allocation; queue time is extra.
+
+`prepare_matched_control.py` builds the isolated runtime; preparation leaves
+spending approval disabled. The actual user authorization is captured in the
+deployed configuration and submission record. All **52 CPU tests** passed on
+Tillicum. A source/data comparison verified 31 identical computational/data
+files against the prior runtime. Online W&B access was checked, and both
+calibration and training require online logging in the existing project.
+
+Only this control was submitted: no grid, extra seeds, continuation or automatic
+retry. It failed on November 30 after 26 seconds, before policy training, when
+W&B tried to reuse an inherited login-node service socket on the compute node.
+It has no model results. See [submission and failure records](../../results/emma-v1/word-kl01-1000-control-4gpu-v1/).
+
+### Logging startup fix (November 30)
+
+`policy.sbatch` discards `WANDB_SERVICE` and legacy `_WANDB_SERVICE` before
+starting the controller. `run.py` independently filters those addresses from
+every stage's subprocess environment, including direct controller launches.
+API credentials, project/entity/base URL and other environment settings remain
+intact. No service sockets are deleted, and no SDK reconnect/retry loop is added.
+
+Before calibration or model loading, the controller starts a dedicated CPU
+process running `tracking_runtime.py`. It must initialize a fresh **online**
+W&B run, log a health metric, finish successfully and write its success record.
+This phase has a 90-second deadline inside the existing allocation cap. Failure
+stops the job before any judge/actor is loaded. Calibration and policy each
+start with isolated service environments, so they cannot reuse the health
+process's socket after that process exits. Online logging remains mandatory.
+
+The tests exercise actual shell cleanup, subprocess environments for all three
+stages, refusal of disabled/offline production logging, early-stop behavior,
+and a real SDK service startup with deliberately stale input tokens. The latter
+test uses an offline scratch run solely to test local IPC without network;
+production never falls back to offline mode. A separate live online smoke run
+on Tillicum verified upload and server-side history with invalid inherited
+tokens. See [validation records](../../results/emma-v1/logging-fix-20261130/).
+
+The fixed runtime is staged at `experiments/emma-kl01-1000-control-4gpu-v2`
+on Tillicum with GPU authorization disabled. No replacement training allocation
+was submitted while implementing or checking this fix.

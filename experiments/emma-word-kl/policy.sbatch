@@ -12,6 +12,9 @@
 #SBATCH --no-requeue
 #SBATCH --output=outputs/budget-%j.out
 set -euo pipefail
+# sbatch --export=ALL can carry a login-node W&B socket into a GPU node.
+# Keep credentials/base URL/project settings; discard only service addresses.
+unset WANDB_SERVICE _WANDB_SERVICE
 cd "$SLURM_SUBMIT_DIR"
 if [[ -n "${STOCH_PROJECT_DIR:-}" ]]; then
     PROJECT_DIR="$STOCH_PROJECT_DIR"

@@ -1,0 +1,100 @@
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /gpfs/home/yash2007/.netrc.
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]wandb: W&B API key is configured. Use `wandb login --relogin` to force relogin
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/lib/service/service_token.py", line 108, in connect
+[rank0]:     reader, writer = asyncer.run(
+[rank0]:                      ^^^^^^^^^^^^
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/lib/asyncio_manager.py", line 145, in run
+[rank0]:     return future.result()
+[rank0]:            ^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib64/python3.12/concurrent/futures/_base.py", line 456, in result
+[rank0]:     return self.__get_result()
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib64/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[rank0]:     raise self._exception
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/lib/asyncio_manager.py", line 238, in _wrap
+[rank0]:     return await fn()
+[rank0]:            ^^^^^^^^^^
+[rank0]:   File "/usr/lib64/python3.12/asyncio/streams.py", line 97, in open_unix_connection
+[rank0]:     transport, _ = await loop.create_unix_connection(
+[rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/lib64/python3.12/asyncio/unix_events.py", line 261, in create_unix_connection
+[rank0]:     await self.sock_connect(sock, path)
+[rank0]:   File "/usr/lib64/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+[rank0]:     return await fut
+[rank0]:            ^^^^^^^^^
+[rank0]:   File "/usr/lib64/python3.12/asyncio/selector_events.py", line 659, in _sock_connect
+[rank0]:     sock.connect(address)
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory
+
+[rank0]: The above exception was the direct cause of the following exception:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/experiments/emma-kl01-1000-control-4gpu-v1/calibrate.py", line 107, in <module>
+[rank0]:     run()
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/experiments/emma-kl01-1000-control-4gpu-v1/calibrate.py", line 65, in run
+[rank0]:     run = start_tracking(cfg, output, "judge-calibration", human_preference_labels=False)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/experiments/emma-kl01-1000-control-4gpu-v1/_common_impl.py", line 252, in start_tracking
+[rank0]:     run = wandb.init(
+[rank0]:           ^^^^^^^^^^^
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/wandb_init.py", line 1558, in init
+[rank0]:     telemetry_recorder.reraise(e)
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/analytics/opentelemetry/opentelemetry_proxy.py", line 538, in reraise
+[rank0]:     raise exc
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/wandb_init.py", line 1536, in init
+[rank0]:     run = wi.init(run_settings, run_config, run_printer)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/wandb_init.py", line 834, in init
+[rank0]:     service = self._wl.ensure_service()
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/wandb_setup.py", line 389, in ensure_service
+[rank0]:     self._connection = service_connection.connect_to_service(
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/lib/service/service_connection.py", line 53, in connect_to_service
+[rank0]:     client=token.connect(asyncer=asyncer),
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/wandb/sdk/lib/service/service_token.py", line 112, in connect
+[rank0]:     raise WandbServiceConnectionError(
+[rank0]: wandb.sdk.lib.service.service_token.WandbServiceConnectionError: Failed to connect to service on socket /tmp/wandb-4102954-4103287-816995995/socket
+[rank0]:[W1130 02:09:59.736475684 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1130 02:10:00.777000 1327149 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1327199 closing signal SIGTERM
+W1130 02:10:00.777000 1327149 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1327200 closing signal SIGTERM
+W1130 02:10:00.778000 1327149 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1327201 closing signal SIGTERM
+E1130 02:10:01.269000 1327149 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1327198) of binary: /gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/projects/mathai/permuformer2/yash_data/stoch/.venv-h200/lib64/python3.12/site-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
+============================================================
+calibrate.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_02:10:00
+  host      : g012.hyak.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1327198)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

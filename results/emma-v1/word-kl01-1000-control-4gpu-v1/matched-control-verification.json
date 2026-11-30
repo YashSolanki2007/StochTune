@@ -1,0 +1,42 @@
+{
+  "comparison_job": "535088",
+  "scientific_config_diff": {
+    "distribution_weight": {
+      "old": 0.5,
+      "control": 0.1
+    }
+  },
+  "identical_runtime_and_data_files": {
+    "_common_impl.py": "1f502b5c2e7aa6270202cc4bcf1c3c33dcc9b21aaf979c843f6b6226819848d8",
+    "_policy_impl.py": "1ecaaa762922d44265a18c82fca2119b6e391422411d71646958041265bb7e0d",
+    "common.py": "8450b8fc0123bde0d6dd4ad51ac2cb4e6e4346d5c3bcba347a46a25fa682f733",
+    "train_policy.py": "858f1376b572c37fb4e07fe7e0925cb78a3cfc81e318395b6ad266a5f2e47654",
+    "length_reward.py": "17fea195660bff32bf7157ddb6cd1356fc3dec33d2eba8d6181d51f669e00b46",
+    "fiction_reward.py": "804a7a5ad68bb730c4bd0074e9bc28b1812e16f14d4ad16dfc23cd4f7064be34",
+    "run.py": "a52359485decfe605c3688ccebf44f4640c3263d1c7ff5062766784fe7870557",
+    "calibrate.py": "7ba910ab5e0b47b252b0a953ff0378cdc0098328d33c0851dbce4a1718a9eb4a",
+    "word_distribution.py": "e31e0f4458c4cdf74332fbd156d9691300a01d4f642b825e56b3e820c36d3eb2",
+    "grpo.py": "f5b51ce50f6f0999a79dce2be5b0dba76be6c2e398b538b72f866dbe2bf778ed",
+    "resume_policy.py": "440dfcf4661b1f0b64c2b3de77232412fa4b90c9a26017f0d0e609831f1c43b1",
+    "data/chapters_test.jsonl": "7d5ad911cd2133559075274529b1a32a6e4f5250731e7647cbfb610c4c98ba2c",
+    "data/chapters_train.jsonl": "d98ea4045329f6b8990eaf7e8de3c44204f7bb1b501ffd36c351703a053dbc69",
+    "data/chapters_validation.jsonl": "8f656f2dc03f4a0ae88df5ba4ed4c7f8485dc54437fa59a85da8f51f22cc1152",
+    "data/emma.txt": "71b0923d75fcf2f1faa897b22da8de8e2476d7478a2b22388eb58a3420e00215",
+    "data/manifest.json": "74a2c0d2139c65fcbd6b7ca795e03f71e8723a0032369ac307a0965a0309dd13",
+    "data/policy_test.jsonl": "b2b96da3b812413b7e4364b94e2c4c4a6c65ed5aa819de6bf9d6133e3d71550f",
+    "data/policy_train.jsonl": "f6de1ee20faad186982e7f944b3ded814a649ed979ca9a45232f6b3c5ac68161",
+    "data/policy_validation.jsonl": "dffa7bda2d632dce7f387adff14dda15460afb8f1d25e57a5e9128eb22f6d50a",
+    "data/reference.jsonl": "b7b938afc3644e2c4e8a3b1e630ce365ea9e282144957818ca47513e44f5f022",
+    "data/reward_validation.jsonl": "224189a3926fdb67ea111aac07ce6ad3f4b2955daf6e90d968bb810f5896d044",
+    "data/source-README.txt": "0bbe8db0799fcc3bee6a1dedb20d84477519f4e3c99b1f3156e7ce42c8140fab",
+    "data/source-gutenberg.zip": "2d3c3ab548c653944310f37f536443ec85d0a0ad855fcae217a0c9efdce2d611",
+    "data/vocabulary.json": "ac7fa96e0dfb5e079d36357b864f93664a5001438a5639b77da2f733a09e90b0",
+    "support/ddp_passage_rl.py": "8158ae0a449b0c9a0398e71d87aeecc5f252aec7598fbb2c90475bc98ad97d54",
+    "support/judge.py": "1d467d09e4053dc3401854f8b8e1d3195b735e7cf7276552205f8f9ba0ad2873",
+    "support/passage_reward.py": "e75bfb5e65f30bd850f67ab5da257c0a7a63f27b4c229124c555f290f223f830",
+    "support/passage_rl.py": "7f33e7c3e830a2b2e4325509c1ab23f8cb7b0d1093b9c7205a3c5d75f4b5b246",
+    "support/pilot.py": "d3b3ae94790a0628e1195d44170326f10d342c36db8a424dda640fa5a3337906",
+    "support/quality.py": "9cb06d73e6cbc30f954e98466731b4cdecbb10e90694cc6a7cc9fe1d8c87980a",
+    "support/test_ddp.py": "8c79213234069f595aa00cddd54693ec0dafe9a9f9a9f752480efeb195de8272"
+  }
+}

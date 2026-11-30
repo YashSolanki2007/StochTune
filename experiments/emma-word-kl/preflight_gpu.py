@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 def allocation_limits(cfg):
     """Fixed ceilings for the original pilot and the separately proposed long run."""
     profile = cfg.get("experiment_profile")
-    if profile == "emma-stronger-word-kl-4gpu-v1":
+    if profile in ("emma-stronger-word-kl-4gpu-v1", "emma-word-kl01-1000-control-4gpu-v1"):
         return {
             "allocation_seconds": 18000,
             "gpus": 4,
@@ -50,6 +50,8 @@ def preflight_gpu(require_authorization=True):
         raise PermissionError("This GPU run requires fresh user approval")
     search = cfg.get("experiment_profile") == "emma-grid-search-v1"
     stronger = cfg.get("experiment_profile") == "emma-stronger-word-kl-4gpu-v1"
+    matched_control = cfg.get("experiment_profile") == "emma-word-kl01-1000-control-4gpu-v1"
+    thousand_step = stronger or matched_control
     if search:
         from grid_search import validate_search_config
 
@@ -60,7 +62,7 @@ def preflight_gpu(require_authorization=True):
         "emma-reinforce-length-pilot-4gpu-v1",
     )
     length_profile = (
-        stronger or pilot or cfg.get("experiment_profile") == "emma-reinforce-length-4gpu-v1"
+        thousand_step or pilot or cfg.get("experiment_profile") == "emma-reinforce-length-4gpu-v1"
     )
     longer = (
         search
@@ -76,7 +78,7 @@ def preflight_gpu(require_authorization=True):
         from grpo import validate_update_config
 
         validate_update_config(cfg)
-        assert cfg["steps"] == (1000 if search or stronger else 500 if longer else 80)
+        assert cfg["steps"] == (1000 if search or thousand_step else 500 if longer else 80)
         assert cfg["requested_allocation_seconds"] == limits["allocation_seconds"]
         from ddp_passage_rl import configured_world_size
 
@@ -110,7 +112,7 @@ def preflight_gpu(require_authorization=True):
     assert cfg["distribution_objective"] == "word-kl"
     assert search or cfg["distribution_weight"] == (0.5 if stronger else 0.1)
     assert cfg["reference_kl_beta"] == 0.002
-    if stronger:
+    if thousand_step:
         assert cfg["length_penalty_weight"] == 0.2
         assert cfg["truncation_penalty"] == 0.1
         assert cfg["final_evaluation_split"] == "test"
@@ -120,7 +122,7 @@ def preflight_gpu(require_authorization=True):
     assert cfg["judge_model"] == "Qwen/Qwen2.5-7B-Instruct"
     assert cfg["judge_revision"] == "a09a35458c702b33eeacc393d103063234e8bc28"
     assert cfg["train_budget_seconds"] <= (
-        16200 if search or stronger else 12600 if longer else 4800
+        16200 if search or thousand_step else 12600 if longer else 4800
     )
     assert cfg["max_new_tokens"] == 1024
     if not search:

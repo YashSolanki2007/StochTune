@@ -6,6 +6,11 @@ This repository records numeric SFT and batch-KL RL, Shakespeare passage RL, and
 
 See [References and acknowledgments](#references-and-acknowledgments) for the papers, original blog, datasets, models, and implementations informing this work.
 
+The later matched-control attempt, job 540959, failed before training on
+November 30 due to an inherited W&B service socket. The startup path is fixed
+and CPU/online logging checks pass; no replacement GPU job has been submitted.
+See [logging-fix validation](results/emma-v1/logging-fix-20261130/).
+
 ## Feedback paper draft
 
 The November 28, 2026 manuscript covers numerical PMFs, Shakespeare word/bigram

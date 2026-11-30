@@ -1,6 +1,14 @@
 # Emma experiment record
 
-## Latest status (November 28, 2026)
+## Latest status (November 30, 2026)
+
+- **Failed before RL:** matched 1,000-step control job 540959 started at
+  02:09:35 Pacific and failed after 26 seconds due to a stale inherited W&B
+  service socket. Zero training updates or new model results. The corrected
+  runtime isolates logging services and checks online logging before model
+  loading; it is staged without a replacement GPU submission. See
+  [failure records](word-kl01-1000-control-4gpu-v1/) and
+  [logging fix validation](logging-fix-20261130/).
 
 - **Completed:** job 535088, 1,000 updates / 16,000 training answers on four
   H200s in 4h10m50s, exit 0:0. Word-KL weight 0.5. Final raw KL improves

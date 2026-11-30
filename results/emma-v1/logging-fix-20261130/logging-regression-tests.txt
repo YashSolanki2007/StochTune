@@ -1,0 +1,16 @@
+test_all_controller_stages_are_isolated_and_logging_failure_stops_before_models (test_tracking_runtime.TrackingRuntimeTests.test_all_controller_stages_are_isolated_and_logging_failure_stops_before_models) ... {"phase": "logging_preflight", "job_id": "test"}
+{"phase": "calibration", "job_id": "test"}
+{"phase": "policy", "job_id": "test"}
+{"job_id": "test", "maximum_wall_seconds": 18000, "maximum_gpus": 4, "previous_job": null, "previous_wall_seconds": 0, "maximum_cumulative_gpu_hours": null, "policy_update": "reinforce", "policy_started": true, "inherited_tracking_service_keys_cleared": ["WANDB_SERVICE", "_WANDB_SERVICE"], "stages": {"logging_preflight": {"returncode": 0, "elapsed_seconds": 0.0002193450927734375}, "calibration": {"returncode": 0, "elapsed_seconds": 0.0001201629638671875}, "policy": {"returncode": 0, "elapsed_seconds": 6.747245788574219e-05}}, "calibration_wandb_url": "https://example.invalid/calibration", "elapsed_seconds": 0.0011687278747558594}
+{"phase": "logging_preflight", "job_id": "test"}
+{"job_id": "test", "maximum_wall_seconds": 18000, "maximum_gpus": 4, "previous_job": null, "previous_wall_seconds": 0, "maximum_cumulative_gpu_hours": null, "policy_update": "reinforce", "policy_started": false, "inherited_tracking_service_keys_cleared": ["WANDB_SERVICE", "_WANDB_SERVICE"], "stages": {"logging_preflight": {"returncode": 1, "elapsed_seconds": 0.00010228157043457031}}, "stop_reason": "Online logging preflight failed; no model loading or RL", "elapsed_seconds": 0.0003764629364013672}
+ok
+test_live_check_refuses_disabled_or_offline_logging (test_tracking_runtime.TrackingRuntimeTests.test_live_check_refuses_disabled_or_offline_logging) ... ok
+test_real_sdk_starts_service_with_missing_parent_socket_in_input_environment (test_tracking_runtime.TrackingRuntimeTests.test_real_sdk_starts_service_with_missing_parent_socket_in_input_environment) ... ok
+test_removes_service_addresses_but_keeps_authentication_and_logging_mode (test_tracking_runtime.TrackingRuntimeTests.test_removes_service_addresses_but_keeps_authentication_and_logging_mode) ... ok
+test_slurm_entrypoint_clears_tokens_before_running_controller (test_tracking_runtime.TrackingRuntimeTests.test_slurm_entrypoint_clears_tokens_before_running_controller) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.084s
+
+OK

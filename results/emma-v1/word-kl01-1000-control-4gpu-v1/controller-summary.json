@@ -1,0 +1,17 @@
+{
+  "job_id": "540959",
+  "maximum_wall_seconds": 18000,
+  "maximum_gpus": 4,
+  "previous_job": null,
+  "previous_wall_seconds": 0,
+  "maximum_cumulative_gpu_hours": null,
+  "policy_update": "reinforce",
+  "policy_started": false,
+  "stages": {
+    "calibration": {
+      "returncode": 1,
+      "elapsed_seconds": 10.330554485321045
+    }
+  },
+  "elapsed_seconds": 10.332017183303833
+}

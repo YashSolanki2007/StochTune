@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from preflight_gpu import allocation_limits, preflight_gpu
+from tracking_runtime import SERVICE_ENV_KEYS, isolated_tracking_environment
 
 ROOT = Path(__file__).resolve().parent
 
@@ -50,35 +51,41 @@ def run():
         "maximum_cumulative_gpu_hours": cfg.get("cumulative_maximum_gpu_hours"),
         "policy_update": cfg.get("policy_update", "reinforce"),
         "policy_started": False,
+        "inherited_tracking_service_keys_cleared": [
+            key for key in SERVICE_ENV_KEYS if key in os.environ
+        ],
         "stages": {},
     }
     process = None
-    environment = {
-        **os.environ,
-        "HF_HUB_OFFLINE": "1",
-        "TRANSFORMERS_OFFLINE": "1",
-        "WANDB_MODE": "online",
-    }
+    environment = isolated_tracking_environment(
+        {
+            **os.environ,
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "WANDB_MODE": "online",
+        }
+    )
 
-    def launch(stage, arguments, deadline, extra=None):
+    def launch(stage, arguments, deadline, extra=None, distributed=True):
         nonlocal process
-        command = [
-            sys.executable,
-            "-m",
-            "torch.distributed.run",
-            "--standalone",
-            "--nnodes=1",
-            f"--nproc-per-node={limits['gpus']}",
-            "--max-restarts=0",
-            *arguments,
-        ]
+        command = [sys.executable]
+        if distributed:
+            command += [
+                "-m",
+                "torch.distributed.run",
+                "--standalone",
+                "--nnodes=1",
+                f"--nproc-per-node={limits['gpus']}",
+                "--max-restarts=0",
+            ]
+        command += arguments
         begin = time.time()
         print(json.dumps({"phase": stage, "job_id": job}), flush=True)
         with (output / f"{stage}.log").open("w") as log:
             process = subprocess.Popen(
                 command,
                 cwd=ROOT,
-                env={**environment, **(extra or {})},
+                env=isolated_tracking_environment({**environment, **(extra or {})}),
                 stdout=log,
                 stderr=subprocess.STDOUT,
                 start_new_session=True,
@@ -96,6 +103,16 @@ def run():
         return process.returncode
 
     try:
+        rc = launch(
+            "logging_preflight",
+            ["tracking_runtime.py", "--config", str(ROOT / "run-config.json"),
+             "--output", str(output / "logging-preflight")],
+            started + 90,
+            distributed=False,
+        )
+        if rc or not (output / "logging-preflight/logging-ready.json").exists():
+            summary["stop_reason"] = "Online logging preflight failed; no model loading or RL"
+            raise RuntimeError(summary["stop_reason"])
         rc = launch("calibration", ["calibrate.py"], started + limits["calibration_seconds"])
         ready = ROOT / "outputs/reward-ready.json"
         if rc:
