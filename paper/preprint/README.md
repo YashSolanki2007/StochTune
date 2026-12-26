@@ -1,18 +1,20 @@
 # StochTune preprint
 
-**Matching Numerical and Lexical Output Distributions with Batch-Level Reinforcement Learning**
+**Distribution Matching in Language Models: Numerical Sampling and Lexical Control**
 
 Yash Solanki, University of Washington. Prepared December 26, 2026.
 
 [Read the PDF](stochtune-preprint.pdf) ·
 [Download the self-contained LaTeX archive](stochtune-arxiv-source.zip)
 
-This manuscript covers numerical distribution sampling, word-level Shakespeare
-and the four completed main Emma configurations, including matched 1,000-step
-word-KL weights 0.1 and 0.5. It is a research preprint with explicit objectives,
-credit-assignment derivation, experimental protocols, results, uncertainty,
-limitations and references. Earlier manuscript versions remain separately under
-the parent directory. No submission to arXiv has been made.
+This 12-page manuscript covers numerical sampling, word-level Shakespeare and
+the four completed main Emma configurations, including the matched 1,000-step
+coefficient comparison. The revised presentation follows a research-paper
+structure: motivation and related work, method, experimental setup, results,
+discussion, conclusion, and supporting appendices. It contains three figures,
+seven tables and sixteen references. The repository link is a first-page
+footnote. Model hashes, job identifiers and file paths are retained in repository
+records rather than the manuscript. No submission to arXiv has been made.
 
 ## Build and source archive
 
@@ -22,7 +24,8 @@ figures and included table fragments. Select `main.tex` with pdfLaTeX when
 uploading to arXiv or Overleaf. No custom class, network access, model weights,
 shell escape or experiment data are needed to compile the archive.
 
-The source archive intentionally contains only compilation inputs. The
+The source archive contains only the figures and table fragments used by the
+manuscript, together with TeX and bibliography inputs. The
 analysis program and provenance records remain available here in the repository.
 It follows arXiv's [TeX submission guidance](https://info.arxiv.org/help/submit_tex.html).
 
@@ -36,7 +39,8 @@ python paper/preprint/generate_assets.py
 
 The generator reconstructs word counts independently, checks KL/JSD, score and
 length summaries against recorded metrics, and verifies identical base passages
-across Emma arms. It creates four vector figures, seven table fragments and
+across Emma arms. It creates four vector figures (three used in the manuscript),
+seven table fragments (five included directly) and
 `analysis/results.json`; `analysis/source-records.json` hashes all inputs.
 The compact target is archived in `analysis/emma-target.json`; regeneration
 uses the original prepared vocabulary when available, otherwise that exact

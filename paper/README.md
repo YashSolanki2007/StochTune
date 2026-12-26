@@ -1,8 +1,10 @@
 # Paper source
 
-The latest [research preprint](preprint/README.md), prepared December 26, 2026,
-covers numerical PMFs, word-level Shakespeare and Emma, including the completed
-matched 1,000-step weight comparison. Its [PDF](preprint/stochtune-preprint.pdf)
+The latest [research preprint](preprint/README.md), **Distribution Matching in
+Language Models: Numerical Sampling and Lexical Control**, covers numerical
+PMFs, word-level Shakespeare and Emma, including the completed matched
+1,000-step weight comparison. The revised manuscript uses a conventional
+research-paper presentation. Its [PDF](preprint/stochtune-preprint.pdf)
 and [arXiv source archive](preprint/stochtune-arxiv-source.zip) are separate
 from the historical reports below.
 

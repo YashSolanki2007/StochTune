@@ -13,10 +13,12 @@ raw KL**, with lower judge score and compliance. See [completed control](results
 
 ## Research preprint
 
-The December 26, 2026 manuscript covers numerical PMFs, word-level Shakespeare
-and Emma, including the completed matched-budget weight comparison. It contains
-full objectives and credit assignment, results, uncertainty, limitations and
-verified references. It has not been submitted to arXiv.
+**Distribution Matching in Language Models: Numerical Sampling and Lexical
+Control** covers numerical PMFs, word-level Shakespeare and Emma, including
+the completed matched-budget weight comparison. The revised 12-page paper
+presents the method, experiments and findings in a conventional research format,
+with three figures, seven tables and sixteen references. It has not been
+submitted to arXiv.
 
 - [Read the paper](paper/preprint/stochtune-preprint.pdf)
 - [Download the arXiv LaTeX source archive](paper/preprint/stochtune-arxiv-source.zip)

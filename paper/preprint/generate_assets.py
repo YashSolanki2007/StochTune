@@ -21,6 +21,13 @@ RESAMPLES = 2000
 BOOTSTRAPS = 10000
 WORD = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*")
 COLORS = ["#80909c", "#c58b35", "#5c819c", "#2c887d", "#8d648f"]
+DISPLAY = {
+    "Base": "Initial model",
+    "L500": "$500$; $\\lambda=0.1$; $\\gamma=0$",
+    "L500+len": "$500$; $\\lambda=0.1$; $\\gamma=0.2$",
+    "L1000": "$1{,}000$; $\\lambda=0.1$; $\\gamma=0.2$",
+    "H1000": "$1{,}000$; $\\lambda=0.5$; $\\gamma=0.2$",
+}
 EMMA = {
     "L500": "results/emma-v1/reinforce-long-4gpu-v1",
     "L500+len": "results/emma-v1/length-penalty-long-4gpu-v1",
@@ -373,7 +380,7 @@ def main():
         "count_control.tex",
         [
             [
-                name,
+                DISPLAY[name],
                 f"{details[name]['raw_kl']:.5f}",
                 f"{details[name]['count_matched_kl']:.5f}",
                 f"{details[name]['observed_words']:,}",
@@ -395,7 +402,12 @@ def main():
         "quality_contrasts.tex",
         [
             [
-                name,
+                name.replace("L500+len", "500: length penalty")
+                .replace("L500", "500: no length penalty")
+                .replace("H1000", r"1,000: $\lambda=0.5$")
+                .replace("L1000", r"1,000: $\lambda=0.1$")
+                .replace("Base", "initial model")
+                .replace(" minus ", " vs. "),
                 f"{value['delta']:+.5f}",
                 f"[{value['ci95'][0]:+.5f}, {value['ci95'][1]:+.5f}]",
                 f"{value['prompts_improved']}/16",
@@ -403,19 +415,29 @@ def main():
             for name, value in contrasts.items()
         ],
     )
-    fig, axes = plt.subplots(1, 3, figsize=(6.6, 2.55), layout="constrained")
+    ticklabels = [
+        "Initial model",
+        r"500 updates; $\lambda=0.1$, $\gamma=0$",
+        r"500 updates; $\lambda=0.1$, $\gamma=0.2$",
+        r"1,000 updates; $\lambda=0.1$, $\gamma=0.2$",
+        r"1,000 updates; $\lambda=0.5$, $\gamma=0.2$",
+    ]
+    fig, axes = plt.subplots(1, 3, figsize=(6.25, 2.5), sharey=True, layout="constrained")
     for ax, field, title in zip(
         axes,
         ["raw_kl", "judge_quality", "in_range"],
-        ["Word KL (lower)", "Judge quality (higher)", "Length compliance"],
+        ["Word KL", "Judge score", "Length compliance"],
     ):
         vals = [details[name][field] / (64 if field == "in_range" else 1) for name in names]
-        ax.bar(np.arange(len(names)), vals, color=COLORS, width=0.7)
-        ax.set(xticks=np.arange(len(names)), xticklabels=names, title=title)
-        ax.tick_params(axis="x", labelrotation=50, labelsize=7)
-        ax.set_ylim(0, max(vals) * 1.17)
+        ax.barh(np.arange(len(names)), vals, color=COLORS, height=0.6)
+        ax.set(yticks=np.arange(len(names)), title=title, xlim=(0, max(vals) * 1.24))
+        ax.tick_params(axis="y", labelsize=7.5, length=0)
+        ax.tick_params(axis="x", labelsize=7)
+        ax.grid(axis="y", visible=False)
         for i, value in enumerate(vals):
-            ax.text(i, value + max(vals) * 0.035, f"{value:.2f}", ha="center", fontsize=7)
+            ax.text(value + max(vals) * 0.035, i, f"{value:.2f}", va="center", fontsize=7)
+    axes[0].set_yticklabels(ticklabels)
+    axes[0].invert_yaxis()
     save(fig, "emma_tradeoffs")
     fig, ax = plt.subplots(figsize=(6.6, 2.7), layout="constrained")
     for i, name in enumerate(names):
