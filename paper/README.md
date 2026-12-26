@@ -1,5 +1,11 @@
 # Paper source
 
+The latest [research preprint](preprint/README.md), prepared December 26, 2026,
+covers numerical PMFs, word-level Shakespeare and Emma, including the completed
+matched 1,000-step weight comparison. Its [PDF](preprint/stochtune-preprint.pdf)
+and [arXiv source archive](preprint/stochtune-arxiv-source.zip) are separate
+from the historical reports below.
+
 A separate [feedback manuscript](feedback-draft/README.md), dated November 28,
 2026, covers numerical PMFs, Shakespeare and Emma, including the completed
 1,000-step stronger-word-KL result. Its LaTeX source is in `feedback-draft/`.

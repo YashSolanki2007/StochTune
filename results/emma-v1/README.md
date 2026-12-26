@@ -1,12 +1,13 @@
 # Emma experiment record
 
-## Latest status (November 30, 2026)
+## Latest completed result (November 30, 2026)
 
-- **Replacement submitted:** job 543298, one fresh 1,000-step control on four
-  H200s, five-hour cap. Word-KL weight 0.1; quality 1, length 0.2, reference-policy
-  KL 0.002. The corrected logging path passed 57 CPU tests and live online
-  validation. At submission Slurm reports PENDING (Priority), no start estimate.
-  No new model results yet. See [replacement submission](word-kl01-1000-control-4gpu-v2/).
+- **Replacement completed:** job 543298 finished all 1,000 steps / 16,000
+  answers on four H200s in 3h56m53s, exit 0:0. Word-KL weight 0.1 yields raw
+  KL 0.56819, JSD 0.07384, judge quality 0.87639, compliance 76.6%. The matched
+  0.5-weight run has 19.61% lower raw KL but lower judge score/compliance.
+  Logging preflight, calibration and online policy logging all succeeded.
+  See [completed control](word-kl01-1000-control-4gpu-v2/).
 
 - **Failed before RL:** matched 1,000-step control job 540959 started at
   02:09:35 Pacific and failed after 26 seconds due to a stale inherited W&B

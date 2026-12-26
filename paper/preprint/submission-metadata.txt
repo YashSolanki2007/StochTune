@@ -1,0 +1,12 @@
+Title: StochTune: Matching Numerical and Lexical Output Distributions with Batch-Level Reinforcement Learning
+Author: Yash Solanki
+Affiliation: University of Washington
+Suggested primary category: cs.LG (Machine Learning)
+Suggested cross-list: cs.CL (Computation and Language)
+Comments: 16 pages, 4 figures, 9 numbered tables. Code and experimental records available.
+Repository: https://github.com/YashSolanki2007/StochTune
+Status: Prepared manuscript; not submitted.
+License: Select your preferred permitted license in the submission form.
+
+Abstract:
+Stochastic token decoding does not ensure that language-model outputs follow a specified probability distribution. We investigate distribution matching at the level of generated numerical values and pooled lexical counts using sampled-target supervised fine-tuning (SFT) and batch-level reinforcement learning. A smoothed target-to-generated KL divergence supplies the distribution objective; leave-one-out contribution rewards assign credit to individual completions, alongside writing-quality and reference-policy terms. Experiments use Qwen2.5-3B for numerical sampling and Qwen2.5-3B-Instruct for word-level generation from Shakespeare and Jane Austen's Emma. Numerical SFT raises response validity from 6.84% to 98.68%; subsequent RL reduces mean held-out histogram KL by 2.24% and median KL by 11.29%, with heterogeneous transfer. Word-level Shakespeare training reduces raw lexical KL from 3.0598 to 2.5876 while increasing the frozen judge's reward. In Emma, a matched 1,000-update comparison shows that increasing the distribution weight from 0.1 to 0.5 lowers raw word KL by 19.61%, at the cost of lower judge scores and length compliance. The stronger-weight policy improves KL by 10.65% over the initial policy; a word-count sensitivity analysis retains a smaller improvement. These single-seed experiments demonstrate measurable control over selected output statistics and expose the tradeoff between distribution fidelity and pointwise rewards. They do not establish exact sampling, semantic-distribution matching, or human-preference gains.

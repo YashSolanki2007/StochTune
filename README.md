@@ -2,16 +2,25 @@
 
 Investigating distributional fidelity in language-model generation: numeric draws from requested probability laws, and coherent passages whose aggregate word or word-bigram statistics follow a reference corpus.
 
-This repository records numeric SFT and batch-KL RL, Shakespeare passage RL, and HelpSteer word/semantic-distribution experiments. The latest **1,000-step Emma run (job 535088, word-KL weight 0.5) completed 16,000 training answers in 4h10m50s on four H200s**. On 64 final test answers, raw word KL improves **0.5112 → 0.4568 (10.65%)**, JSD **0.06643 → 0.06159**, and training-judge quality **0.7826 → 0.8444**. Length compliance improves over base (39.1% → 51.6%) but is below the preceding 500-step length-controlled run (60.9%). A secondary count-matched KL diagnostic also improves (4.20%). These are exploratory single-seed results with a training-model judge and reused test prompts; changing both KL weight and training horizon prevents isolating either effect. No grid jobs have been submitted. The optional direct soft-target KL trainer remains implemented but unrun.
+This repository records numeric SFT and batch-KL RL, Shakespeare passage RL, and HelpSteer word/semantic-distribution experiments. The **1,000-step stronger-weight Emma run (job 535088, word-KL weight 0.5) completed 16,000 training answers in 4h10m50s on four H200s**. On 64 final test answers, raw word KL improves **0.5112 → 0.4568 (10.65%)**, JSD **0.06643 → 0.06159**, and training-judge quality **0.7826 → 0.8444**. Length compliance improves over base (39.1% → 51.6%) but is below the preceding 500-step length-controlled run (60.9%). A secondary count-matched KL diagnostic also improves (4.20%). These are exploratory single-seed results with a training-model judge and reused test prompts; that earlier comparison changed both KL weight and training horizon. The subsequently completed 1,000-step control below isolates the weight at a fixed update budget within one seed. No grid jobs have been submitted. The optional direct soft-target KL trainer remains implemented but unrun.
 
 See [References and acknowledgments](#references-and-acknowledgments) for the papers, original blog, datasets, models, and implementations informing this work.
 
-Matched-control replacement **job 543298** was submitted November 30 after
-fixing the inherited W&B service socket that stopped job 540959 before training.
-The 1,000-step, four-H200 control uses word-KL weight 0.1 and the same remaining
-scientific settings as job 535088. At submission it is queued for priority;
-results are pending. See [submission records](results/emma-v1/word-kl01-1000-control-4gpu-v2/)
-and [logging-fix validation](results/emma-v1/logging-fix-20261130/).
+The matched 1,000-step Emma control **job 543298 completed** in 3h56m53s.
+At word-KL weight 0.1, raw KL is 0.56819, judge score 0.87639 and length
+compliance 76.6%. At the same update budget, weight 0.5 gives **19.61% lower
+raw KL**, with lower judge score and compliance. See [completed control](results/emma-v1/word-kl01-1000-control-4gpu-v2/).
+
+## Research preprint
+
+The December 26, 2026 manuscript covers numerical PMFs, word-level Shakespeare
+and Emma, including the completed matched-budget weight comparison. It contains
+full objectives and credit assignment, results, uncertainty, limitations and
+verified references. It has not been submitted to arXiv.
+
+- [Read the paper](paper/preprint/stochtune-preprint.pdf)
+- [Download the arXiv LaTeX source archive](paper/preprint/stochtune-arxiv-source.zip)
+- [Analysis, provenance and build instructions](paper/preprint/README.md)
 
 ## Feedback paper draft
 
